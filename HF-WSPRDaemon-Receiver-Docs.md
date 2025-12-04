@@ -14,7 +14,23 @@ You have now configured the computer to automatically turn back on in case of a 
 
 ## Installing the Operating System
 Before we can set up any software, we need to install our OS of choice, Ubuntu. Use the following link to download the newest version of Ubuntu Server; the file will be an a .iso file, indicating it's a disk image: https://ubuntu.com/download/server
-### Flashing the 
+### Flashing the Installation Media
+### Starting the OS Installation
+1) Plug in the flash drive into the computer you'll be running the server on, with it turned off. 
+2) Then, plug in a keyboard (no mouse required)
+3) Now, turn on the computer, then immediately and repeatedly press the F7 Button 
+   * If you are using a computer other than the recommended Beelink mini PC, look up what the hotkey is to enter that computer's "Boot Menu"
+4) In the boot menu, select the USB flash drive
+   * If the screen shows an option that says UEFI and one that doesn't, select the UEFI option
+5) Now the computer should be starting up, and you should see a menu with a list of options. Select the one labeled **Try or Install Ubuntu Server with Enter**
+If a bunch of text flies up the screen, everything is working well! 
+6) After, you'll be shown a screen that gives your language options; use the arrow keys to move the cursor, and use the **Space** bar to select **English** 
+7) Next, you'll see a menu to select your Keyboard layout. Leave the default options, and select done with **Space**
+8) On the next screen, scroll through the options to the section labeled Ubuntu Server (minimized) and select it with **Space**
+9) Move the cursor down to select done using **Enter**
+### Connecting to Wifi/Internet
+1) On the next screen, you should see a section called "wlo1" and text underneath it saying disabled. Underneath that is some text that looks like 12:34:a5:b6:7c, but with different values. This is the MAC address of the computer: write down this number and save it for later.
+2) Then, 
 
 
 
