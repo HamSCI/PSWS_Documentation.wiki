@@ -13,15 +13,15 @@
 You have now configured the computer to automatically turn back on in case of a power outage, and set the internal fans to always run at full speed to prevent overheating.
 
 ## Installing the Operating System
-Before we can set up any software, we need to install our OS of choice, Ubuntu. Use the following link to download the newest version of Ubuntu Server; the file will be an a .iso file, indicating it's a disk image: https://ubuntu.com/download/server
+Before we can set up any software, we need to install our OS of choice, Ubuntu. Use the following link to download the newest version of Ubuntu Server; the file will be an a .iso file, indicating it's a disk image: [https://ubuntu.com/download/server](https://ubuntu.com/download/server)
 ### Flashing the Installation Media
 ### Starting the OS Installation
 1) Plug in the flash drive into the computer you'll be running the server on, with it turned off. 
 2) Then, plug in a keyboard (no mouse required)
-3) Now, turn on the computer, then immediately and repeatedly press the F7 Button 
+3) Now, turn on the computer, then immediately and repeatedly press the **F7** Button 
    * If you are using a computer other than the recommended Beelink mini PC, look up what the hotkey is to enter that computer's "Boot Menu"
 4) In the boot menu, select the USB flash drive
-   * If the screen shows an option that says UEFI and one that doesn't, select the UEFI option
+   * If the screen shows an option that says UEFI and one that doesn't, select the **UEFI** option
 5) Now the computer should be starting up, and you should see a menu with a list of options. Select the one labeled **Try or Install Ubuntu Server with Enter**
 If a bunch of text flies up the screen, everything is working well! 
 6) After, you'll be shown a screen that gives your language options; use the arrow keys to move the cursor, and use the **Space** bar to select **English** 
@@ -31,36 +31,36 @@ If a bunch of text flies up the screen, everything is working well!
 ### Connecting to Wifi/Internet
 If you're using Wifi:
 1) On the next screen, you should see a section called "wlo1" and text underneath it saying disabled. Underneath that is some text that looks like _12:34:a5:b6:7c_, but with different values. This is the MAC address of the computer: write down this number and save it for later.
-2) Then, move the cursor up to "wlo1" and press Space to select it. Move the cursor to "Edit Wifi" and press Space, then move the cursor down to "Choose a visible network" and press space.
-3) Then, connect to your Wifi network.
-   * If you're using a university network, you may need to register your device with that service; this is where the MAC address from earlier will be of use.
-4) On the next screen, you'll be asked to enter a proxy address. Leave blank, and select done.
-5) Next. the screen will test the network. Wait a minute or two until the top of screen reads "This mirror location passed tests." Then select Done. 
-6) You will likely get a message asking if you would like to update the installer. Move the cursor up to "Update to the new installer" and select it with Space.
-7) You may need to wait a few minutes, then you will see a screen asking for the storage configuration. Move down to de-select the option labeled *Set up this disk as an LVM group* using *Space*.
-   * Make sure there is no X in the brackets.
-8) Leave the *Use an entire disk* option enabled; this will erase the whole internal drive of the computer. Then, select Done. 
-9) Next, you will see a summary of the storage configuration. Select Done. 
-10) Next, you will see a warning confirming destructive action, move the cursor to Continue and select it with Space.
-11) Next, you'll be prompted to set up the default account. Once you've made your choices, select done.
+2) Then, move the cursor up to **"wlo1"** and press **Space** to select it. Move the cursor to **Edit Wifi** and press **Space**, then move the cursor down to **Choose a visible network** and press space
+3) Then, connect to your Wifi network
+   * If you're using a university network, you may need to register your device with that service; this is where the MAC address from earlier will be of use
+4) On the next screen, you'll be asked to enter a proxy address. **Leave blank**, and select **Done**
+5) Next, the screen will test the network. Wait a minute or two until the top of screen reads **This mirror location passed tests.** Then select **Done.** 
+6) You will likely get a message asking if you would like to update the installer. Move the cursor up to **Update to the new installer** and select it with **Space**
+7) You may need to wait a few minutes, then you will see a screen asking for the storage configuration. Move down to de-select the option labeled **Set up this disk as an LVM group** using **Space**
+   * Make sure there is no X in the brackets
+8) Leave the **Use an entire disk** option enabled; this will erase the whole internal drive of the computer. Then, select **Done**
+9) Next, you will see a summary of the storage configuration. Select **Done** 
+10) Next, you will see a warning confirming destructive action, move the cursor to **Continue** and select it with **Space**
+11) Next, you'll be prompted to set up the default account. Once you've made your choices, select **Done**
     * We recommend setting the username to be wsprdaemon, but no matter what you set the username and password to, make sure to write them down.
-12) On the next page, you will be asked about upgrading to ubuntu pro. Keep the default option ("Skip for Now") and continue.
-13) Next, you will see a menu for SSH configuration. Move to "Install OpenSSH server" and select it with Space {CONFIRM}
+12) On the next page, you will be asked about upgrading to ubuntu pro. Keep the default option, **Skip for Now** and continue
+13) Next, you will see a menu for SSH configuration. Move to **Install OpenSSH server** and select it with **Space** {CONFIRM}
 ### Configuring SSH Keys
 *I can't write about this section right now; didn't use the SSH keys because I didn't use the VPN; this is completely optional-- if with VPN problems, what to do with this?*
 ### Finalize Installation
-1) Next, you will see a screen that may list third party drivers. Select any if applicable, and select Continue. 
-2) The next screen will list several extra software that can be installed on the system. These should not be installed, so you can select done.
-3) The system will now start installing. This process may take 5-10 minutes. When it's finished, a button will appear that says "Reboot Now". Select it. 
-4) Then, you will see a screen saying "Please remove the installation media then press enter". Remove the flash drive, then press enter. Then, the system will restart.
+1) Next, you will see a screen that may list third party drivers. Select any if applicable, and select **Continue**
+2) The next screen will list several extra software that can be installed on the system. These should not be installed, so you can select **Done**
+3) The system will now start installing. This process may take 5-10 minutes. When it's finished, a button will appear that says **Reboot Now**. Select it. 
+4) Then, you will see a screen saying "Please remove the installation media then press enter". Remove the flash drive, then press **Enter** to restart the system
 
 ## Configuring the System
 ### Subhead (what to call this section; to begin, maybe?)
-1) Now, you'll be asked to login to the system. Enter the username and password you created earlier. 
+1) Now, you'll be asked to login to the system. Enter the username and password you created earlier
 2) Now that you're logged in, start by updating the preinstalled software and operating system with the following commands:
-    * After entering the commands, you will be asked to enter your password for approval.
+    * After entering the commands, you will be asked to enter your password for approval
     * You may also see a question asking if you would like to continue. Enter y, and press enter
-    * After each command runs, you will see lots of text running across the screen, showing what it is doing. Wait until you see `[username]@[server-name]:~$` which is the terminal prompt that indicates you can enter a command again.     
+    * After each command runs, you will see lots of text running across the screen, showing what it is doing. Wait until you see `[username]@[server-name]:~$` which is the terminal prompt that indicates you can enter a command again     
 ```
 sudo apt update
 sudo apt upgrade
