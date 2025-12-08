@@ -72,5 +72,9 @@ sudo apt upgrade
 sudo apt autoremove --purge snapd gnome-software-plugin-snap
 sudo apt-mark hold snapd
 ```
-### 
-
+### Installing Wsprdaemon
+1) Begin by installing some prerequisite tools and utilities with the following command:
+     * Type y to agree to any prompts that come up
+```
+sudo apt install btop nmap git tmux vim net-tools iputils-ping avahi-daemon libnss-mdns mdns-scan avahi-utils avahi-discover build-essential make cmake gcc libairspy-dev libairspyhf-dev libavahi-client-dev libbsd-dev libfftw3-dev libhackrf-dev libiniparser-dev libncurses5-dev libopus-dev librtlsdr-dev libusb-1.0-0-dev libusb-dev portaudio19-dev libasound2-dev uuid-dev rsync sox libsox-fmt-all opus-tools flac tcpdump libhdf5-dev libsamplerate-dev
+```
