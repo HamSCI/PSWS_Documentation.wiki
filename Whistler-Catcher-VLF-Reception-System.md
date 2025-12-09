@@ -1,5 +1,6 @@
 <!-- # Hardware in Context -->
-## What is the VLF Receiver?
+## What is the Whistler Catcher VLF Reception System?
+The Whistler Catcher VLF Reception System 
 
 <!-- # Hardware Description -->
 <!-- ##  Design Files, summary -->
