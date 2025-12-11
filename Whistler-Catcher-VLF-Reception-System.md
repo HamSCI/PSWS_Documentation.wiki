@@ -1,11 +1,11 @@
 <!-- # Hardware in Context -->
 ## What is the Whistler Catcher VLF Reception System?
-The Whistler Catcher VLF Reception System 
+The Whistler Catcher VLF Reception System is a very low frequency software defined radio (VLF SDR) system. It utilizes an open hardware, open software, and open data design and philosophy to facilitate and promote citizen science in the study of VLF phenomena, including the Earth's natural radio emissions and VLF amateur radio transmissions in the 8270 Hz and 5710 Hz bands.
 
 <!-- # Hardware Description -->
 <!-- ##  Design Files, summary -->
 
-# Build Instructions
+# HamSCI DASI2 Kit Installation
 
 <!-- Two subsections: kit manufacture and kit assembly -->
 <!-- ## Kit Assembly -->
