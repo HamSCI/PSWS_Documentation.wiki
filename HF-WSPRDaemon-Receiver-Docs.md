@@ -78,3 +78,29 @@ sudo apt-mark hold snapd
 ```
 sudo apt install btop nmap git tmux vim net-tools iputils-ping avahi-daemon libnss-mdns mdns-scan avahi-utils avahi-discover build-essential make cmake gcc libairspy-dev libairspyhf-dev libavahi-client-dev libbsd-dev libfftw3-dev libhackrf-dev libiniparser-dev libncurses5-dev libopus-dev librtlsdr-dev libusb-1.0-0-dev libusb-dev portaudio19-dev libasound2-dev uuid-dev rsync sox libsox-fmt-all opus-tools flac tcpdump libhdf5-dev libsamplerate-dev
 ```
+
+2) Next, we want to configure our system to run sudo command without needed a password, and to do this, we need to start by installing a text editor, such as neovim. Run the following commands:
+```
+sudo apt install neovim
+```
+```
+sudo nvim /etc/sudoers.d/wsprsudo
+```
+3) This puts us into neovim's normal mode. Now, press i, which takes you into insert mode, which allows you to type. Enter in the following:
+```
+wsprdaemon ALL=(ALL) NOPASSWD: ALL
+```
+4) To escape insert mode, press **esc**. Then, to save what you've just edited, press **:** and then type `wq!`
+    *w to save, q to quit, and ! to force the operation, since the directory is protected
+5) Next, we need to install git, which allows us to download the source code for wsprdaemon for installation. Run:
+```
+sudo apt install git
+```
+6) With git now installed, run the following to clone the installation files from the source repo onto the computer, then run the main script inside, which will create a template configuration to be edited:
+```
+cd ~
+git clone https://github.com/rrobinett/wsprdaemon.git
+cd wsprdaemon
+./wsprdaemon.sh -V
+```
+
