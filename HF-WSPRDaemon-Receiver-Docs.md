@@ -123,11 +123,11 @@ KA9Q_WEB_TITLE="<Your Callsign>"
 ### To avoid overflowing the ~/wsprdaemon/wav-archive.d file system, if that wave file will fill more than 75% of the file system, then some of the oldest wav files are deleted first
 ARCHIVE_WAV_FILES="yes"
 
-IGNAL_LEVEL_UPLOAD="yes"          ### Whether and how to upload extended spots to wsprdaemon.org.  WD always attempts to upload spots to wsprnet.org
+SIGNAL_LEVEL_UPLOAD="yes"           ### Whether and how to upload extended spots to wsprdaemon.org.  WD always attempts to upload spots to wsprnet.org
 SIGNAL_LEVEL_UPLOAD_MODE="noise"    ### SIGNAL_LEVEL_UPLOAD="no"         => (Default) Only upload spots directly to wsprnet.org
                                     ### SIGNAL_LEVEL_UPLOAD_MODE="noise" => In addition, upload extended spots and noise data to wsprdaemon.org
                                     ### SIGNAL_LEVEL_UPLOAD_MODE="proxy" => Don't directly upload spots to wsprdaemon.org.  Instead, after uploading extended spots and noise data to wsprdaemon.org have it regenerate and upload those spots to wsprnet.org
-                                    ###                                     This mode minimizes the use of Internet bandwidth, but makes getting spots to wsprnet.org dependent upon the wsprdameon.org services.
+                                    ### This mode minimizes the use of Internet bandwidth, but makes getting spots to wsprnet.org dependent upon the wsprdameon.org services.
 
 # If SIGNAL_LEVEL_UPLOAD in NOT "no", then you must modify SIGNAL_LEVEL_UPLOAD_ID from "K2MFF" to your call sign.  SIGNAL_LEVEL_UPLOAD_ID cannot include '/
 SIGNAL_LEVEL_UPLOAD_ID="<Your Callsign>"     ### The name put in upload log records, the title bar of the graph, and the name used to view spots and noise at that server.
@@ -141,7 +141,7 @@ GRAPE_PSWS_ID="<Your Station ID>_<Your Instrument ID>"          ### If this and 
                                                     ### GRAPE_PSWS_ID has the form <SITE_ID>_<INSTRUMENT_ID>,  where those values are obtained from a PSWS user account which assigns these values for
                                                     ### this site+receiver.  That PSWS site is at https://pswsnetwork.caps.ua.edu/home
                                                     ### SITE_ID has the form 'S000nnn' while INSTRUMENT has the form 'NNN'
-GRAPE_PSWS_TOKEN="<TokenFromPSWSsite>"          ### This value is the "token" created for that user account by the PSWS server.  It is a very long string with 0-9 and a-z characters in it
+GRAPE_PSWS_TOKEN="<TokenFromPSWSsite>"              ### This value is the "token" created for that user account by the PSWS server.  It is a very long string with 0-9 and a-z characters in it
                                                     ### Together GRAPE_PSWS_ID + GRAPE_PSWS_ are the user+password used to authenticate rsync access to  WD1/grape.wsprdaemon.org
 ##### After those variables are defined, the WD user must register this server with the GRAPE server by executing 'wdg p'.  This command needs to be run successfully only once after which automatic uploads
 ##### to the GRAPE server are enabled.
