@@ -104,8 +104,12 @@ cd wsprdaemon
 ./wsprdaemon.sh -V
 ```
 ### Configurating WSPRdaemon 
-1) EMMA GO CHECK HOW TO ENTER THE CONF FILE
-2) Using, edit [] to look like the following:
+1) Making sure you are in you're in your newly cloned wsprdaemon directory, run the following code to open the configuration file in the text editor
+```
+nvim wsprdaemon.conf
+```
+2) Press i to enter the insert/editting mode, and edit the file to copy the following code:
+  * If there is other information already in the wsprdaemon.conf file, you can delete it. You just need what we have here.
 ```
 #!/bin/bash
 #### The previous line signals to the vim editor that it should use its 'bash' editing mode when editing this file
@@ -159,4 +163,10 @@ declare WSPR_SCHEDULE=(
              KA9Q_0_WWV,CHU_3,I1           KA9Q_0_WWV,CHU_7,I1  KA9Q_0_WWV,CHU_14,I1"
 )
 ```
+3) Now, there are a few things we need to replace in this code to modify it for your partciualr station. For each, make sure you keep your text within the quotes
+  1) <Your Callsign>: Replace with you FCC issued callsign; if you don't have a call sign, you can use your university/club's call sign. If you have neither, you can use a short nickname. 
+  2) <Your Grid>: Refers to your coordinates in the Maidenhead Locator System. By going to this website https://levinecentral.com/ham/grid_square.php and entering in your call sign or your zipcode, you will be giving the grid square that refers to your glocal coordinates, with the form AA11aa.
+
+
+For the last two parts, you need to reguster 
 
