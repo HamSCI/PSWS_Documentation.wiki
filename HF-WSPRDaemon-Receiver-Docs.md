@@ -142,7 +142,7 @@ GRAPE_PSWS_ID="<Your Station ID>_<Your Instrument ID>"          ### If this and 
                                                     ### this site+receiver.  That PSWS site is at https://pswsnetwork.caps.ua.edu/home
                                                     ### SITE_ID has the form 'S000nnn' while INSTRUMENT has the form 'NNN'
 GRAPE_PSWS_TOKEN="<TokenFromPSWSsite>"          ### This value is the "token" created for that user account by the PSWS server.  It is a very long string with 0-9 and a-z characters in it
-                                                    ### Together GRAPE_PSWS_ID + GRAPE_PSWS_PASSWORD are the user+password used to authenticate rsync access to  WD1/grape.wsprdaemon.org
+                                                    ### Together GRAPE_PSWS_ID + GRAPE_PSWS_ are the user+password used to authenticate rsync access to  WD1/grape.wsprdaemon.org
 ##### After those variables are defined, the WD user must register this server with the GRAPE server by executing 'wdg p'.  This command needs to be run successfully only once after which automatic uploads
 ##### to the GRAPE server are enabled.
 
