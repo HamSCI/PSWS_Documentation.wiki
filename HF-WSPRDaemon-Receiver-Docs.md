@@ -60,12 +60,13 @@ If you're using Wifi:
 2) Now that you're logged in, start by updating the preinstalled software and operating system with the following commands:
     * After entering the commands, you will be asked to enter your password for approval
     * You may also see a question asking if you would like to continue. Enter y, and press enter
-    * After each command runs, you will see lots of text running across the screen, showing what it is doing. Wait until you see `[username]@[server-name]:~$` which is the terminal prompt that indicates you can enter a command again     
+
 ```
 sudo apt update
 sudo apt upgrade
 ```
- 
+After each command runs, you will see lots of text running across the screen, showing what it is doing. Wait until you see `[username]@[server-name]:~$` which is the terminal prompt that indicates you can enter a command again     
+
 3) After the updates are installed, run the following commands to disable a system component called snap:
     * Snap is a type of software management tool; we don't want it running on our system because it will auto-update some programs which can cause issues with our automated scripts
 ```
@@ -108,7 +109,7 @@ cd wsprdaemon
 ```
 nvim wsprdaemon.conf
 ```
-2) Press i to enter the insert/editting mode, and edit the file to copy the following code:
+2) Press i to enter the insert/editing mode, and edit the file to copy the following code:
   * If there is other information already in the wsprdaemon.conf file, you can delete it. You just need what we have here.
 ```
 #!/bin/bash
@@ -118,7 +119,6 @@ WD_CPU_CORES="8-15"
 RADIOD_CPU_CORES="0-7"
 
 KA9Q_RADIO_COMMIT="main"
-KA9Q_RUNS_ONLY_REMOTELY="no"
 KA9Q_CONF_NAME="rx888-wsprdaemon"
 KA9Q_WEB_COMMIT_CHECK="main"
 KA9Q_WEB_TITLE="<Your Callsign>"
@@ -127,29 +127,38 @@ KA9Q_WEB_TITLE="<Your Callsign>"
 ### To avoid overflowing the ~/wsprdaemon/wav-archive.d file system, if that wave file will fill more than 75% of the file system, then some of the oldest wav files are deleted first
 ARCHIVE_WAV_FILES="yes"
 
-SIGNAL_LEVEL_UPLOAD="yes"           ### Whether and how to upload extended spots to wsprdaemon.org.  WD always attempts to upload spots to wsprnet.org
-SIGNAL_LEVEL_UPLOAD_MODE="noise"    ### SIGNAL_LEVEL_UPLOAD="no"         => (Default) Only upload spots directly to wsprnet.org
-                                    ### SIGNAL_LEVEL_UPLOAD_MODE="noise" => In addition, upload extended spots and noise data to wsprdaemon.org
-                                    ### SIGNAL_LEVEL_UPLOAD_MODE="proxy" => Don't directly upload spots to wsprdaemon.org.  Instead, after uploading extended spots and noise data to wsprdaemon.org have it regenerate and upload those spots to wsprnet.org
-                                    ### This mode minimizes the use of Internet bandwidth, but makes getting spots to wsprnet.org dependent upon the wsprdameon.org services.
+### Whether and how to upload extended spots to wsprdaemon.org.  WD always attempts to upload spots to wsprnet.org
+SIGNAL_LEVEL_UPLOAD="yes"
+### SIGNAL_LEVEL_UPLOAD="no"         => (Default) Only upload spots directly to wsprnet.org   
 
-# If SIGNAL_LEVEL_UPLOAD in NOT "no", then you must modify SIGNAL_LEVEL_UPLOAD_ID from "K2MFF" to your call sign.  SIGNAL_LEVEL_UPLOAD_ID cannot include '/
-SIGNAL_LEVEL_UPLOAD_ID="<Your Callsign>"     ### The name put in upload log records, the title bar of the graph, and the name used to view spots and noise at that server.
-SIGNAL_LEVEL_UPLOAD_GRAPHS="yes"   ### If this variable is defined as "yes" AND SIGNAL_LEVEL_UPLOAD_ID is defined, then FTP graphs of the last 24 hours to http://wsprdaemon.org/graphs/SIGNAL_LEVEL_UPLOAD_ID
-SIGNAL_LEVEL_LOCAL_GRAPHS="yes"    ### If this variable is defined as "yes" AND SIGNAL_LEVEL_UPLOAD_ID is defined, then make graphs visible at http://localhost/
+SIGNAL_LEVEL_UPLOAD_MODE="noise"    
+### SIGNAL_LEVEL_UPLOAD_MODE="noise" => In addition, upload extended spots and noise data to wsprdaemon.org
+### SIGNAL_LEVEL_UPLOAD_MODE="proxy" => Don't directly upload spots to wsprdaemon.org.  Instead, after uploading extended spots and noise data to wsprdaemon.org have it regenerate and upload those spots to wsprnet.org        
+### This mode minimizes the use of Internet bandwidth, but makes getting spots to wsprnet.org dependent upon the wsprdameon.org services.
 
-KA9Q_RUNS_ONLY_REMOTELY="no"         ### If "yes" then WD will not install and configure its own copy of KA9Q-radio and thus assumes the user has installed and configured it him/her self.
+### If SIGNAL_LEVEL_UPLOAD in NOT "no", then you must modify SIGNAL_LEVEL_UPLOAD_ID from "K2MFF" to your call sign.  SIGNAL_LEVEL_UPLOAD_ID cannot include '/
+SIGNAL_LEVEL_UPLOAD_ID="<Your Callsign>"    
+### The name put in upload log records, the title bar of the graph, and the name used to view spots and noise at that server.
+
+SIGNAL_LEVEL_UPLOAD_GRAPHS="yes"   
+### If this variable is defined as "yes" AND SIGNAL_LEVEL_UPLOAD_ID is defined, then FTP graphs of the last 24 hours to http://wsprdaemon.org/graphs/
+
+SIGNAL_LEVEL_LOCAL_GRAPHS="yes"    
+### If this variable is defined as "yes" AND SIGNAL_LEVEL_UPLOAD_ID is defined, then make graphs visible at http://localhost/
+
 
 ###### These two variables need to be defined in order to enable this WD GRAPE service:
-GRAPE_PSWS_ID="<Your Station ID>_<Your Instrument ID>"          ### If this and GRAPE_PSWS_TOKEN are both defined, then each day soon after 00:00 UDT WD will upload the previous day's 24_hour_10sps-iq.wav file
-                                                    ### GRAPE_PSWS_ID has the form <SITE_ID>_<INSTRUMENT_ID>,  where those values are obtained from a PSWS user account which assigns these values for
-                                                    ### this site+receiver.  That PSWS site is at https://pswsnetwork.caps.ua.edu/home
-                                                    ### SITE_ID has the form 'S000nnn' while INSTRUMENT has the form 'NNN'
-GRAPE_PSWS_TOKEN="<TokenFromPSWSsite>"              ### This value is the "token" created for that user account by the PSWS server.  It is a very long string with 0-9 and a-z characters in it
-                                                    ### Together GRAPE_PSWS_ID + GRAPE_PSWS_ are the user+password used to authenticate rsync access to  WD1/grape.wsprdaemon.org
-##### After those variables are defined, the WD user must register this server with the GRAPE server by executing 'wdg p'.  This command needs to be run successfully only once after which automatic uploads
-##### to the GRAPE server are enabled.
 
+### If this and GRAPE_PSWS_TOKEN are both defined, then each day soon after 00:00 UDT WD will upload the previous day's 24_hour_10sps-iq.wav file
+### GRAPE_PSWS_ID has the form <SITE_ID>_<INSTRUMENT_ID>,  where those values are obtained from a PSWS user account which assigns these values for this site+receiver.  That PSWS site is at https://pswsnetwork.caps.ua.edu/home                                                   
+### SITE_ID has the form 'S000nnn' while INSTRUMENT has the form 'NNN'
+GRAPE_PSWS_ID="<Your Station ID>_<Your Instrument ID>"
+          
+### This value is the "token" created for that user account by the PSWS server.  It is a very long string with 0-9 and a-z characters in it
+GRAPE_PSWS_TOKEN="<TokenFromPSWSsite>"             
+
+### Together GRAPE_PSWS_ID + GRAPE_PSWS_ are the user+password used to authenticate rsync access to  WD1/grape.wsprdaemon.org
+#### After those variables are defined, the WD user must register this server with the GRAPE server by executing 'wdg p'.  This command needs to be run successfully only once after which automatic uploads to the GRAPE server are enabled.
 
 declare RECEIVER_LIST=(
         "KA9Q_0                     wspr-pcm.local     <Your Callsign>         <Your Grid>    NULL"
@@ -163,10 +172,77 @@ declare WSPR_SCHEDULE=(
              KA9Q_0_WWV,CHU_3,I1           KA9Q_0_WWV,CHU_7,I1  KA9Q_0_WWV,CHU_14,I1"
 )
 ```
-3) Now, there are a few things we need to replace in this code to modify it for your partciualr station. For each, make sure you keep your text within the quotes
-  1) <Your Callsign>: Replace with you FCC issued callsign; if you don't have a call sign, you can use your university/club's call sign. If you have neither, you can use a short nickname. 
-  2) <Your Grid>: Refers to your coordinates in the Maidenhead Locator System. By going to this website https://levinecentral.com/ham/grid_square.php and entering in your call sign or your zipcode, you will be giving the grid square that refers to your glocal coordinates, with the form AA11aa.
+3) Now, this is the generic configuration file; to modify it for your specific station, there are a few lines of code we need to edit:
+  * Wherever you see <Your Callsign>, replace it with you FCC issued call sign; if you don't have a call sign, you can use your university/club's call sign. If you have neither, you can use a short nickname.
+ * Next, replace <Your Grid> with your geographic grid square, which you can find by going to this website [https://levinecentral.com/ham/](https://levinecentral.com/ham/) and entering in your call sign or your zip code, to be given your grid square, in the form AA11aa.
+ * For the last parts we need to edit, you first need to set up your PSWS account:
+    1) First by making a account at [Personal Space Weather Station Central Control System](https://pswsnetwork.caps.ua.edu/signup/) website. 
+    2) Once your account is registered, head to the [Station Tab](https://pswsnetwork.caps.ua.edu/stations/stations/) and click the Add New Station button.
+    3) Complete the form; Only the station nickname and grid square are required
+        * Station Nickname: If you have a FCC call sign, your nickname should contain it, and if you're part of a larger organization, add that as well. 
+        * Grid Square: Same one from the configuration file
+        * Elevation: Elevation of your station in meters above sea level
+        * Antenna: specify what type of antennas you have installed at your site
+        * Finish up by adding your address and contact info. Then hit Add your Station
+   4) Once the Stations page reloads, select View My Stations, and then take note of your Station ID; it will be of the form S000111
+   5) Then, select your station, and take note of it's Token, which is the secret key for server identification and authentication
+   6) Then, at the bottom of this page, select Add New Instrument, and fill out that form:
+        * Instrument: describe your instrument; for us here, something like RX-888 MK II - Beelink Mini PC
+        * Date Instrumentation Added: The date that the server is fully operational
+        * Date Instrumentation Removed: The date you shut down the server
+        * Nickname: optional, good if you have multiple of the same instruments for identification
+        * Serial Number: of your instrument
+        * Status: Identifies if the station is operational or inactive
+        * Instrument Type: Select the type of radio from the drop-down menu; we are using a rx888
+    7) Then, add the instrument and take note of the instrument ID, which should be of the form 111
+ * Now, we can edit the last parts of the configuration file. Change the GRAPE_PSWS_ID="<Your Station ID>_<Your Instrument ID>" line to the ID number you just took note of; it should look something like GRAPE_PSWS_ID="S000111_111". Then, change the GRAPE_PSWS_TOKEN="<TokenFromPSWSsite>" to your token; should look something like GRAPE_PSWS_TOKEN="t1q8kx36f18kz8c6g5k9" 
+   
+4) Once you have finished editing the configuration file , press **esc**, then **:** and then type `wq!` to save.
+5) Then, run the following command again:
+```
+cd wsprdaemon
+./wsprdaemon.sh -V
+```
+
+This will install a lot of packages, and will take a while. Once it's finished, it should say something like "ka9q-radio added your user to the radio group, log out and log back in to save changes"
+* If instead, you receive an error along the lines of "Update_ini_file_section_variable /etc/radio .....", attempt to run ./wsprdaemon.sh -V again.
+  * If the error occurs again, reboot the computer by running:
+```
+sudo reboot now
+```
+ * then, run ./wsprdaemon.sh -V again
+
+Once everything finishes up, you should get a prompt saying that the RX888 MkII is not attached to a USB port.
+
+### Setting up the GPS clock
+After you receive that message, you can get your RX888 receiver and your GPS clock. Before connecting them to the pc, we need to set up the GPS clock speed
+1) Head to the [Leobodnar](https://www.leobodnar.com/shop/index.php?main_page=index&cPath=107) website on your personal computer, and select what model of GPS clock you are using
+2) Scroll down the page until you find the download link for your GPS clock's configuration software. Download whatever software runs with your operating system
+3) Open the configuration software and then, connect your GPS clock to your personal computer. Once they are connected, your GPS clock's LED will light up, and the configuration software will respond
+4) In the configuration software, there will be a box labeled OUT1. In that box, type 27000000, and then it set. This sets the clock to 27MHz output which is the required frequency for the RX-888.
+5) Then, unplug the GPS clock from your personal computer, then attach it via it's OUTPUT 1 knob to the RX888. Then, connect both the GPS clock and the RX888 to the Beelink PC via the Beelink's USB ports. It should like something like this:
+
+### Setting up the PSWS
+1) After connecting the GPS clock and the RX888, we're going to run the following code again:
 
 
-For the last two parts, you need to reguster 
+
+3) Then, run the following code:
+```
+sudo systemctl enable radiod@rx888-wsprdaemon
+sudo systemctl enable ft8-decode.service
+sudo systemctl enable ft4-decode.service
+sudo reboot now
+```
+4) Then, run the following code again:
+
+This time, it should print out the version number on the console. 
+5) Once that happens, run `wd -A` in the console, which will start wsprdaemon and add it as a login item to start when the server turns on
+6) Then, run `wdg p` to initialize the PSWS recording,
+   * If you run into any errors, you can reference the wsprdaemon operation guide
+
+Then, to confirm that the server is running, run 'wds' into the console. Then, you should get a display like this:
+
+And if you go to a browser on your own computer you should be able to type in this url http://hostname:8081/ replacing hostname with your server's hostname (the name that is after the @ in wsprdaemon@hostname on your server's prompt), which should bring you to an interactive web page running locally on the server allowing you to view the signals it is decoding. Your server should also now show up as active on the [PSWS Website](https://pswsnetwork.caps.ua.edu/home)
+
 
