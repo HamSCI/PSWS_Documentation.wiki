@@ -17,6 +17,25 @@ You have now configured the computer to automatically turn back on in case of a 
 Before we can set up any software, we need to install our OS of choice, Ubuntu. [On this site](https://ubuntu.com/download/server), download the newest version of Ubuntu Server; link to download the newest version of Ubuntu Server; the file will be an a .iso file, indicating it's a disk image
 
 ### Flashing the Installation Media
+If you're using a Windows operating system:
+1) Download [Rufus](https://rufus.ie/en/) onto your personal computer
+2) Then, plug in a USB flash grab (with at least 8 GB) into your computer
+3) Next, open Rufus and press the **Select** Button towards the top of the screen, navigate to the Ubuntu disk image and select it
+4) Then, select your flash drive from the **Device** drop down menu
+5) Then, make sure that under **File System** that Fat32 is selected rather than NTFS
+6) Now select the **Start** button on the bottom right. Eject the USB when the operation is complete and remove the flash drive
+   * Select **OK** to the prompt telling you the flash drive will be erased
+   * You might see a screen after that offering different ways the drive can be formatted; select the default
+
+
+If you're using a Mac/Linux operating system:
+1) Download [Balena Etcher](https://etcher.balena.io/#download-etcher) onto your personal computer
+2) Then, plug in a USB flash grab (with at least 8 GB) into your computer
+3) Next, select **Flash from File** which will open a file browser window; navigate to the Ubuntu disk image and select it
+4) Then, select **Select Target** and click the check mark of the flash drive you will be using
+5) Finally, click **Flash!** and wait until the process finishes. Eject the USB when the operation is complete and remove the flash drive
+
+
 
 ### Starting the OS Installation
 1) Plug in the flash drive, and a keyboard into the computer you'll be running the server on. Make sure the computer is turned off when you do. 
