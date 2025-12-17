@@ -1,5 +1,25 @@
-## What is the Personal Space Weather Station (PSWS)?
+## What is the Personal Space Weather Station project?
 
-## What do I need for a PSWS?
+The Personal Space Weather Station (PSWS) project aims to create a geographically distributed, multi-instrument system capable of making ground-based measurements of the space environment. The observations from this project will be useful to the owner of each system, but, more importantly, they will be aggregated into a central database for space science and space weather research purposes. The systems are designed to be relatively low cost, easily constructed and deployed by science professionals, educational institutions and citizen scientists. 
+
+The PSWS project is motivated by questions from both from the science and amateur radio communities:
+
+**Science Questions**
+* How does the ionosphere respond to inputs from space and from the neutral atmosphere?
+* How does the ionosphere couple with the neutral atmosphere and with space?
+* What are the sources of medium and large scale traveling ionospheric disturbances?
+* What are the causes of Sporadic E?
+
+**Amateur Radio Questions**
+* How do disturbances such as solar flares, geomagnetic storms, and traveling ionospheric disturbances affect radio wave propagation?
+* How does ionospheric science help amateur radio operators improve communications?
+* How can I make measurements in my own backyard that will help improve my amateur radio operations?
+
+
+This project is led by the [The University of Scranton](http://scranton.edu/), in collaboration with the [Tucson Amateur Packet Radio, Inc.](https://tapr.org/) (TAPR), [Case Western Reserve University](https://case.edu/),  the [University of Alabama](http://ua.edu/), the [New Jersey Institute of Technology Center for Solar Terrestrial Research (NJIT-CSTR)](http://centers.njit.edu/cstr/cstr-home/), and the [Massachusetts Institute of Technology Haystack Observatory](https://www.haystack.mit.edu/), as a part of [Ham Radio Science Citizen Investigation](hamsci.org).
+
+## How do I get involved?
+
+## What are the necessary components for a PSWS?
 
 ## Who can I contact for more information/assistance? 
