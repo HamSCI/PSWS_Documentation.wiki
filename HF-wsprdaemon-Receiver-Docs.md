@@ -14,7 +14,6 @@
 You have now configured the computer to automatically turn back on in case of a power outage, and set the internal fans to always run at full speed to prevent overheating
 
 ## Installing the Operating System
-
 Before we can set up any software, we need to install our OS of choice, Ubuntu. [On this site](https://ubuntu.com/download/server), download the newest version of Ubuntu Server; link to download the newest version of Ubuntu Server; the file will be an a .iso file, indicating it's a disk image
 
 ### Flashing the Installation Media
@@ -31,6 +30,7 @@ If a bunch of text flies up the screen, everything is working well!
 6) Next, you'll see a menu to select your Keyboard layout. Leave the default options, and select done with **Space**
 7) On the next screen, scroll through the options to the section labeled Ubuntu Server (minimized) and select it with **Space**
 8) Move the cursor down to select done using **Enter**
+
 ### Connecting to Wifi/Internet
 If you are using Ethernet, you can simply connect the Ethernet cable to the Beelink computer, and skip the rest of this step
 If you're using Wifi:
@@ -58,8 +58,8 @@ If you're using Wifi:
 12) Then, you will see a screen saying "Please remove the installation media then press enter". Remove the flash drive, then press **Enter** to restart the system
 
 ## Configuring the System
-### To begin
 
+### Update the Software and Operating System
 1) You'll be asked to login to the system: enter the username and password you created earlier
 2) Now that you're logged in, start by updating the preinstalled software and operating system with the following commands:
     * After entering the commands, you will be asked to enter your password for approval
@@ -109,7 +109,7 @@ git clone https://github.com/rrobinett/wsprdaemon.git
 cd wsprdaemon
 ./wsprdaemon.sh -V
 ```
-### Configurating WSPRdaemon 
+### Configuring wsprdaemon 
 1) Making sure you are in you're in your newly cloned wsprdaemon directory, run the following code to open the configuration file in the text editor
 ```
 nvim wsprdaemon.conf
@@ -118,7 +118,7 @@ nvim wsprdaemon.conf
   * If there is other information already in the wsprdaemon.conf file, you can delete it. You just need what we have here
 ```
 #!/bin/bash
-#### The previous line signals to the vim editor that it should use its 'bash' editing mode when editing this file
+### The previous line signals to the vim editor that it should use its 'bash' editing mode when editing this file
 
 WD_CPU_CORES="8-15"
 RADIOD_CPU_CORES="0-7"
@@ -152,7 +152,7 @@ SIGNAL_LEVEL_LOCAL_GRAPHS="yes"
 ### If this variable is defined as "yes" AND SIGNAL_LEVEL_UPLOAD_ID is defined, then make graphs visible at http://localhost/
 
 
-###### These two variables need to be defined in order to enable this WD GRAPE service:
+### These two variables need to be defined in order to enable this WD GRAPE service:
 
 ### If this and GRAPE_PSWS_TOKEN are both defined, then each day soon after 00:00 UDT WD will upload the previous day's 24_hour_10sps-iq.wav file
 ### GRAPE_PSWS_ID has the form <SITE_ID>_<INSTRUMENT_ID>,  where those values are obtained from a PSWS user account which assigns these values for this site+receiver.  That PSWS site is at https://pswsnetwork.caps.ua.edu/home                                                   
@@ -163,7 +163,7 @@ GRAPE_PSWS_ID="<Your Station ID>_<Your Instrument ID>"
 GRAPE_PSWS_TOKEN="<TokenFromPSWSsite>"             
 
 ### Together GRAPE_PSWS_ID + GRAPE_PSWS_ are the user+password used to authenticate rsync access to  WD1/grape.wsprdaemon.org
-#### After those variables are defined, the WD user must register this server with the GRAPE server by executing 'wdg p'.  This command needs to be run successfully only once after which automatic uploads to the GRAPE server are enabled
+### After those variables are defined, the WD user must register this server with the GRAPE server by executing 'wdg p'.  This command needs to be run successfully only once after which automatic uploads to the GRAPE server are enabled
 
 declare RECEIVER_LIST=(
         "KA9Q_0                     wspr-pcm.local     <Your Callsign>         <Your Grid>    NULL"
@@ -255,5 +255,3 @@ This time, it should print out the version number on the console.
 
 To further confirm, go on a browser on your own computer and type in the url: http://hostname:8081/, replacing 'hostname' with your server's host name (the name after the @ in wsprdaemon@hostname in your server's console). This should bring you to an interactive web page running locally on the server allowing you to view the signals it is decoding. 
 Your server should also now show up as active on the [PSWS Website](https://pswsnetwork.caps.ua.edu/home)
-
-
