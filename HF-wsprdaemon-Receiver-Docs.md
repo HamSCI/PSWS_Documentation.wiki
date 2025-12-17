@@ -1,0 +1,259 @@
+# What is the HF wsprdaemon Receiver?
+
+# Installing wsprdaemon: 
+
+## BIOS Settings
+1) Begin by plugging in the Beelink computer, and connecting it using an HDMI or Display Port to your monitor
+2) Power on the PC, and then quickly tap **Delete** on the keyboard. This will bring you to the BIOS setup screen
+   * If it doesn't, it's likely because you didn't hit **Delete** fast enough, and your monitor's default operating system booted up instead. Shutdown the PC, and try again
+3) On the BIOS setup screen, using the arrow keys to open the **Advanced tab**. Move down to **Smart Fan Function** then press **Enter** to enter the sub menu. From there, select **Smart CPU_Fan Mode** using again **Enter**, and then move the cursor up to **Full on Mode** and select it
+4) Press **Escape** to exit the sub menus, until you return to the Advanced tab again
+5) Now, move down to **Ac Power Loss Options** and press **Enter**. Enter over **Ac Loss Control**, move the cursor down to **Always On** and select it
+6) Return to the **Advanced Tab**. Then, move to the **Save & Exit** tab, move down to **Save Changes and Exit**, and select **Yes** to confirm the changes
+
+You have now configured the computer to automatically turn back on in case of a power outage, and set the internal fans to always run at full speed to prevent overheating
+
+## Installing the Operating System
+
+Before we can set up any software, we need to install our OS of choice, Ubuntu. [On this site](https://ubuntu.com/download/server), download the newest version of Ubuntu Server; link to download the newest version of Ubuntu Server; the file will be an a .iso file, indicating it's a disk image
+
+### Flashing the Installation Media
+
+### Starting the OS Installation
+1) Plug in the flash drive, and a keyboard into the computer you'll be running the server on. Make sure the computer is turned off when you do. 
+2) Now, turn on the computer, then immediately and repeatedly press the **F7** Button 
+   * If you are using a computer other than the recommended Beelink mini PC, look up what the hotkey is to enter that computer's Boot Menu
+3) In the Boot Menu, select the USB flash drive
+   * If the screen shows an option that says UEFI and one that doesn't, select the **UEFI** option
+4) Now the computer should be starting up, and you should see a menu with a list of options. Select the one labeled **Try or Install Ubuntu Server with Enter**
+If a bunch of text flies up the screen, everything is working well! 
+5) After, you'll be shown a screen that gives your language options; use the arrow keys to move the cursor, and use the **Space** bar to select **English** 
+6) Next, you'll see a menu to select your Keyboard layout. Leave the default options, and select done with **Space**
+7) On the next screen, scroll through the options to the section labeled Ubuntu Server (minimized) and select it with **Space**
+8) Move the cursor down to select done using **Enter**
+### Connecting to Wifi/Internet
+If you are using Ethernet, you can simply connect the Ethernet cable to the Beelink computer, and skip the rest of this step
+If you're using Wifi:
+1) On the next screen, you should see a section called "wlo1" and text underneath it saying disabled. Underneath that is some text that looks like _12:34:a5:b6:7c_, but with different values. This is the MAC address of the computer: write down this number and save it for later
+2) Then, move the cursor up to **"wlo1"** and press **Space** to select it. Move the cursor to **Edit Wifi** and press **Space**, then move the cursor down to **Choose a visible network** and press **Space**
+3) Then, connect to your Wifi network
+   * If you're using a university network, you may need to register your device with that service; this is where the MAC address from earlier will be of use
+4) On the next screen, you'll be asked to enter a proxy address. **Leave blank**, and select **Done**
+5) Next, the screen will test the network. Wait a minute or two until the top of screen reads **This mirror location passed tests.** Then select **Done** 
+
+### Finishing Installation
+1) You will likely get a message asking if you would like to update the installer. Move the cursor up to **Update to the new installer** and select it with **Space**
+2) You may need to wait a few minutes, then you will see a screen asking for the storage configuration. Move down to de-select the option labeled **Set up this disk as an LVM group** using **Space**
+   * Make sure there is no X in the brackets
+3) Leave the **Use an entire disk** option enabled; this will erase the whole internal drive of the computer. Then, select **Done**
+4) Next, you will see a summary of the storage configuration. Select **Done** 
+5) Next, you will see a warning confirming destructive action, move the cursor to **Continue** and select it with **Space**
+6) Next, you'll be prompted to set up the default account. Once you've made your choices, select **Done**
+    * We recommend setting the username to be wsprdaemon, but no matter what you set the username and password to, make sure to write them down
+7) On the next page, you will be asked about upgrading to ubuntu pro. Keep the default option, **Skip for Now** and continue
+8) **Next, you will see a menu for SSH configuration. If you have a VPN, you can set this up so that you can SSH into the PC from your personal computer, but it is not required** 
+9) Next, you will see a screen that may list third party drivers. Select any if applicable, and select **Continue**
+10) The next screen will list several extra software that can be installed on the system. These should not be installed, so you can select **Done**
+11) The system will now start installing. This process may take 5-10 minutes. When it's finished, a button will appear that says **Reboot Now**. Select it
+12) Then, you will see a screen saying "Please remove the installation media then press enter". Remove the flash drive, then press **Enter** to restart the system
+
+## Configuring the System
+### To begin
+
+1) You'll be asked to login to the system: enter the username and password you created earlier
+2) Now that you're logged in, start by updating the preinstalled software and operating system with the following commands:
+    * After entering the commands, you will be asked to enter your password for approval
+    * You may also see a question asking if you would like to continue. Enter y, and press **Enter**
+
+```
+sudo apt update
+sudo apt upgrade
+```
+After each command runs, you will see lots of text running across the screen, showing what it is doing. Wait until you see `[username]@[server-name]:~$` which is the terminal prompt that indicates you can enter a command again     
+
+3) After the updates are installed, run the following commands to disable a system component called snap:
+    * Snap is a type of software management tool; we don't want it running on our system because it will auto-update some programs which can cause issues with our automated scripts
+
+```
+sudo apt autoremove --purge snapd gnome-software-plugin-snap
+sudo apt-mark hold snapd
+```
+
+### Installing wsprdaemon
+1) Begin by installing some prerequisite tools and utilities with the following command:
+     * Type y to agree to any prompts that come up
+```
+sudo apt install btop nmap git tmux vim net-tools iputils-ping avahi-daemon libnss-mdns mdns-scan avahi-utils avahi-discover build-essential make cmake gcc libairspy-dev libairspyhf-dev libavahi-client-dev libbsd-dev libfftw3-dev libhackrf-dev libiniparser-dev libncurses5-dev libopus-dev librtlsdr-dev libusb-1.0-0-dev libusb-dev portaudio19-dev libasound2-dev uuid-dev rsync sox libsox-fmt-all opus-tools flac tcpdump libhdf5-dev libsamplerate-dev
+```
+
+2) Next, we want to configure our system to run sudo command without needed a password, and to do this, we need to start by installing a text editor, such as neovim. Run the following commands:
+
+```
+sudo apt install neovim
+sudo nvim /etc/sudoers.d/wsprsudo
+```
+3) This puts us into neovim's normal mode. Now, press **i**, which takes you into insert mode, which allows you to edit. Enter in the following:
+```
+wsprdaemon ALL=(ALL) NOPASSWD: ALL
+```
+4) To escape insert mode, press **esc**. Then, to save what you've just edited, press **:** and then type `wq!`
+     * w to save, q to quit, and ! to force the operation, since the directory is protected
+5) Next, we need to install git, which allows us to download the source code for wsprdaemon. Run:
+```
+sudo apt install git
+```
+6) With git now installed, run the following to clone the installation files from the source repository onto your computer, then run the main script inside, which will create a template configuration to be edited:
+```
+cd ~
+git clone https://github.com/rrobinett/wsprdaemon.git
+cd wsprdaemon
+./wsprdaemon.sh -V
+```
+### Configurating WSPRdaemon 
+1) Making sure you are in you're in your newly cloned wsprdaemon directory, run the following code to open the configuration file in the text editor
+```
+nvim wsprdaemon.conf
+```
+2) Press **i** to enter the insert/editing mode, and edit the file to copy the following code:
+  * If there is other information already in the wsprdaemon.conf file, you can delete it. You just need what we have here
+```
+#!/bin/bash
+#### The previous line signals to the vim editor that it should use its 'bash' editing mode when editing this file
+
+WD_CPU_CORES="8-15"
+RADIOD_CPU_CORES="0-7"
+
+KA9Q_RADIO_COMMIT="main"
+KA9Q_CONF_NAME="rx888-wsprdaemon"
+KA9Q_WEB_COMMIT_CHECK="main"
+KA9Q_WEB_TITLE="<Your Callsign>"
+
+### Since these wav files are uncompressed audio they are quite large.  A 30 minute wav file which might contain a FST4W-1800 signal will be almost 50 MBytes
+### To avoid overflowing the ~/wsprdaemon/wav-archive.d file system, if that wave file will fill more than 75% of the file system, then some of the oldest wav files are deleted first
+ARCHIVE_WAV_FILES="yes"
+
+### Whether and how to upload extended spots to wsprdaemon.org.  WD always attempts to upload spots to wsprnet.org
+SIGNAL_LEVEL_UPLOAD="yes"
+### SIGNAL_LEVEL_UPLOAD="no"         => (Default) Only upload spots directly to wsprnet.org   
+
+SIGNAL_LEVEL_UPLOAD_MODE="noise"    
+### SIGNAL_LEVEL_UPLOAD_MODE="noise" => In addition, upload extended spots and noise data to wsprdaemon.org
+### SIGNAL_LEVEL_UPLOAD_MODE="proxy" => Don't directly upload spots to wsprdaemon.org.  Instead, after uploading extended spots and noise data to wsprdaemon.org have it regenerate and upload those spots to wsprnet.org        
+### This mode minimizes the use of Internet bandwidth, but makes getting spots to wsprnet.org dependent upon the wsprdameon.org services.
+
+### If SIGNAL_LEVEL_UPLOAD in NOT "no", then you must modify SIGNAL_LEVEL_UPLOAD_ID from "K2MFF" to your call sign.  SIGNAL_LEVEL_UPLOAD_ID cannot include '/
+SIGNAL_LEVEL_UPLOAD_ID="<Your Callsign>"    
+### The name put in upload log records, the title bar of the graph, and the name used to view spots and noise at that server
+
+SIGNAL_LEVEL_UPLOAD_GRAPHS="yes"   
+### If this variable is defined as "yes" AND SIGNAL_LEVEL_UPLOAD_ID is defined, then FTP graphs of the last 24 hours to http://wsprdaemon.org/graphs/
+
+SIGNAL_LEVEL_LOCAL_GRAPHS="yes"    
+### If this variable is defined as "yes" AND SIGNAL_LEVEL_UPLOAD_ID is defined, then make graphs visible at http://localhost/
+
+
+###### These two variables need to be defined in order to enable this WD GRAPE service:
+
+### If this and GRAPE_PSWS_TOKEN are both defined, then each day soon after 00:00 UDT WD will upload the previous day's 24_hour_10sps-iq.wav file
+### GRAPE_PSWS_ID has the form <SITE_ID>_<INSTRUMENT_ID>,  where those values are obtained from a PSWS user account which assigns these values for this site+receiver.  That PSWS site is at https://pswsnetwork.caps.ua.edu/home                                                   
+### SITE_ID has the form 'S000nnn' while INSTRUMENT has the form 'NNN'
+GRAPE_PSWS_ID="<Your Station ID>_<Your Instrument ID>"
+          
+### This value is the "token" created for that user account by the PSWS server.  It is a very long string with 0-9 and a-z characters in it
+GRAPE_PSWS_TOKEN="<TokenFromPSWSsite>"             
+
+### Together GRAPE_PSWS_ID + GRAPE_PSWS_ are the user+password used to authenticate rsync access to  WD1/grape.wsprdaemon.org
+#### After those variables are defined, the WD user must register this server with the GRAPE server by executing 'wdg p'.  This command needs to be run successfully only once after which automatic uploads to the GRAPE server are enabled
+
+declare RECEIVER_LIST=(
+        "KA9Q_0                     wspr-pcm.local     <Your Callsign>         <Your Grid>    NULL"
+        "KA9Q_0_WWV                   wwv-iq.local     <Your Callsign>         <Your Grid>    NULL"
+)
+
+declare WSPR_SCHEDULE=(
+    "00:00   KA9Q_0,2200,W2:F2:F5:F15:F30  KA9Q_0,630,W2:F2:F5  KA9Q_0,160,W2:F2:F5   KA9Q_0,80,W2:F2:F5    KA9Q_0,80eu,W2:F2:F5  KA9Q_0,60,W2:F2:F5  KA9Q_0,60eu,W2:F2:F5  KA9Q_0,40,W2:F2:F5
+             KA9Q_0,30,W2:F2:F5            KA9Q_0,22,W2         KA9Q_0,20,W2:F2:F5    KA9Q_0,17,W2:F2:F5    KA9Q_0,15,W2:F2:F5    KA9Q_0,12,W2:F2:F5  KA9Q_0,10,W2:F2:F5
+             KA9Q_0_WWV,WWV_2_5,I1         KA9Q_0_WWV,WWV_5,I1  KA9Q_0_WWV,WWV_10,I1  KA9Q_0_WWV,WWV_15,I1  KA9Q_0_WWV,WWV_20,I1  KA9Q_0_WWV,WWV_25,I1
+             KA9Q_0_WWV,CHU_3,I1           KA9Q_0_WWV,CHU_7,I1  KA9Q_0_WWV,CHU_14,I1"
+)
+```
+3) This is a generic configuration file; to modify it for you specific station, you need to edit a few lines of code:
+  * Wherever you see \<Your Callsign>, replace it with your FCC issued call sign; if you don't have a call sign, you can use your university/club's call sign. If you have neither, you can use a short nickname
+ * Next, replace \<Your Grid> with your geographic grid square, which you can find by going to [this website](https://levinecentral.com/ham/) and entering in your call sign or zip code to get your grid square. It will look like AA11aa
+ * For the last lines we need to edit, you first need to set up a PSWS account:
+    1) First by making a account at [Personal Space Weather Station Central Control System](https://pswsnetwork.caps.ua.edu/signup/) website. 
+    2) Once your account is registered, head to the [Station Tab](https://pswsnetwork.caps.ua.edu/stations/stations/) and click the **Add New Station** button.
+    3) Complete the form; only the station nickname and grid square are required
+        * Station Nickname: If you have a FCC call sign, your nickname should contain it, and if you're part of a larger organization, add that as well. 
+        * Grid Square: Same one from the configuration file
+        * Elevation: Elevation of your station, in meters above sea level
+        * Antenna: Specify what type of antennas you have installed at your site
+        * Finish by adding your address and contact info, then hit **Add Station**
+   4) Once the Stations page reloads, select **View My Stations**, and then take note of your Station ID; it will look like S000111
+   5) Then, select your station, and take note of it's Token, which is the secret key for server identification and authentication. It will be a long string of letters and numbers
+   6) Then, at the bottom of this page, select **Add New Instrument**, and fill out that form; only instrument and instrument type are required:
+        * Instrument: Describe your instrument; for us here, write something like **RX-888 MK II - Beelink Mini PC**
+        * Date Instrumentation Added: The date that the server is fully operational
+        * Date Instrumentation Removed: The date you shut down the server
+        * Nickname: Good to do if you have multiple of the same instruments for identification
+        * Serial Number: Serial Number of your instrument
+        * Status: Identifies if the station is operational or inactive
+        * Instrument Type: Select the type of radio from the drop-down menu; we are using a **rx888**
+    7) Then, hit **Add Instrument** and take note of the instrument ID, which will look like 111
+ * Now, we can edit the last parts of the configuration file. Change the GRAPE_PSWS_ID="\<Your Station ID>_<Your Instrument ID>" line to the ID number you just took note of; it should look something like **GRAPE_PSWS_ID="S000111_111"**. Then, change the GRAPE_PSWS_TOKEN="\<TokenFromPSWSsite>" to your token; should look something like **GRAPE_PSWS_TOKEN="t1q8kx36f18kz8c6g5k9"**
+   
+4) Once you have finished editing the configuration file , press **esc**, then **:** and then type `wq!` to save
+5) Then, run `./wsprdaemon.sh -V` again
+
+
+This will install a lot of packages, and will take a while, potentially a few hours. Once it's finished, it should say something like "ka9q-radio added your user to the radio group, log out and log back in to save changes"
+* If instead, you receive an error along the lines of "Update_ini_file_section_variable /etc/radio .....", attempt to run `./wsprdaemon.sh -V` again.
+* If the error occurs again, reboot the computer by running:
+```
+sudo reboot now
+```
+
+* Then, run
+
+```
+ cd ~/wsprdaemon
+ ./wsprdaemon.sh -V 
+```
+
+Once everything finishes up, you should get a prompt saying that the RX888 MkII is not attached to a USB port.
+
+### Setting up the GPS clock
+Before you connect your RX888 receiver and your GPS clock to you PC, we need to set up the GPS's clock speed.
+1) Head to the [Leobodnar website ](https://www.leobodnar.com/shop/index.php?main_page=index&cPath=107) on your personal computer, and select what model of GPS clock you have
+2) Scroll down instrument page until you find the download link for your GPS clock's configuration software. Download whatever software runs with your operating system
+3) Open the configuration software and then connect your GPS clock to your personal computer. Once they are connected, your GPS clock's LED will light up, and the configuration software will respond
+4) In the configuration software, there will be a box labeled OUT1. In that box, type _27000000_, and then hit **Set**
+  * This sets the clock to 27MHz output which is the required frequency for the RX-888.
+5) Then, unplug the GPS clock from your personal computer, then attach it via it's _OUTPUT 1_ knob to the RX888. Then, connect both the GPS clock and the RX888 to the Beelink PC via the Beelink's USB ports. It should like something like this:
+
+### Setting up the PSWS
+1) After connecting the GPS clock and the RX888, run `./wsprdaemon.sh -V` again:
+2 **ONCE I CAN CONNECT TO THE PSWS SERVER, FINISH THIS SECTION**
+3) Then, run the following code:
+```
+sudo systemctl enable radiod@rx888-wsprdaemon
+sudo systemctl enable ft8-decode.service
+sudo systemctl enable ft4-decode.service
+sudo reboot now
+```
+4) Then, run the following code again:
+```
+ cd ~/wsprdaemon
+ ./wsprdaemon.sh -V 
+```
+
+This time, it should print out the version number on the console. 
+5) Once that happens, run `wd -A` in the console, which will start wsprdaemon and add it as a login item to start when the server turns on
+6) Then, run `wdg p` to initialize the PSWS recording,
+   * If you run into any errors, you can reference the [wsprdaemon Operation Guide](https://hamsci.jmclynch.org/operation.html)
+7) Then, to confirm that the server is running, run 'wds' into the console. Then, you should get a display like this:
+
+To further confirm, go on a browser on your own computer and type in the url: http://hostname:8081/, replacing 'hostname' with your server's host name (the name after the @ in wsprdaemon@hostname in your server's console). This should bring you to an interactive web page running locally on the server allowing you to view the signals it is decoding. 
+Your server should also now show up as active on the [PSWS Website](https://pswsnetwork.caps.ua.edu/home)
+
+
