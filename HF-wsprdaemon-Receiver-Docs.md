@@ -233,7 +233,7 @@ Before you connect your RX888 receiver and your GPS clock to you PC, we need to 
 
 ### Setting up the PSWS
 1) After connecting the GPS clock and the RX888, run `./wsprdaemon.sh -V` again:
-2 **ONCE I CAN CONNECT TO THE PSWS SERVER, FINISH THIS SECTION**
+2) **ONCE I CAN CONNECT TO THE PSWS SERVER, FINISH THIS SECTION**
 3) Then, run the following code:
 ```
 sudo systemctl enable radiod@rx888-wsprdaemon
@@ -248,6 +248,7 @@ sudo reboot now
 ```
 
 This time, it should print out the version number on the console. 
+
 5) Once that happens, run `wd -A` in the console, which will start wsprdaemon and add it as a login item to start when the server turns on
 6) Then, run `wdg p` to initialize the PSWS recording,
    * If you run into any errors, you can reference the [wsprdaemon Operation Guide](https://hamsci.jmclynch.org/operation.html)
