@@ -227,9 +227,9 @@ Before you connect your RX888 receiver and your GPS clock to you PC, we need to 
 1) Head to the [Leobodnar website ](https://www.leobodnar.com/shop/index.php?main_page=index&cPath=107) on your personal computer, and select what model of GPS clock you have
 2) Scroll down instrument page until you find the download link for your GPS clock's configuration software. Download whatever software runs with your operating system
 3) Open the configuration software and then connect your GPS clock to your personal computer. Once they are connected, your GPS clock's LED will light up, and the configuration software will respond
-4) In the configuration software, there will be a box labeled OUT1. In that box, type _27000000_, and then hit **Set**
+4) In the configuration software, there will be a box labeled OUT1. In that box, type 27000000, and then hit **Set**
    * This sets the clock to 27MHz output which is the required frequency for the RX-888.
-5) Then, unplug the GPS clock from your personal computer, then attach it via it's _OUTPUT 1_ knob to the RX888. Then, connect both the GPS clock and the RX888 to the Beelink PC via the Beelink's USB ports. It should like something like this:
+5) Then, unplug the GPS clock from your personal computer, then attach it via it's OUTPUT 1 knob to the RX888. Then, connect both the GPS clock and the RX888 to the Beelink PC via the Beelink's USB ports. It should like something like this:
 <img width="881" height="678" alt="receiever_set_up" src="https://github.com/user-attachments/assets/dd2b84b2-76e6-4eae-8298-34fe18f3b457" />
 _Schematic of the receiver set up: the Beelink PC, RX888 Receiver, and the GPS Clock are all labeled, and the connections between them are color-coded with small dots on the wire: yellow for the Clock-Receiver cord, red for the Clock-PC cord, and green for the Receiver-PC cord_
 
