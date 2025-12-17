@@ -228,7 +228,7 @@ Before you connect your RX888 receiver and your GPS clock to you PC, we need to 
 2) Scroll down instrument page until you find the download link for your GPS clock's configuration software. Download whatever software runs with your operating system
 3) Open the configuration software and then connect your GPS clock to your personal computer. Once they are connected, your GPS clock's LED will light up, and the configuration software will respond
 4) In the configuration software, there will be a box labeled OUT1. In that box, type _27000000_, and then hit **Set**
-  * This sets the clock to 27MHz output which is the required frequency for the RX-888.
+   * This sets the clock to 27MHz output which is the required frequency for the RX-888.
 5) Then, unplug the GPS clock from your personal computer, then attach it via it's _OUTPUT 1_ knob to the RX888. Then, connect both the GPS clock and the RX888 to the Beelink PC via the Beelink's USB ports. It should like something like this:
 
 ### Setting up the PSWS
@@ -255,4 +255,5 @@ This time, it should print out the version number on the console.
 7) Then, to confirm that the server is running, run 'wds' into the console. Then, you should get a display like this:
 
 To further confirm, go on a browser on your own computer and type in the url: http://hostname:8081/, replacing 'hostname' with your server's host name (the name after the @ in wsprdaemon@hostname in your server's console). This should bring you to an interactive web page running locally on the server allowing you to view the signals it is decoding. 
+
 Your server should also now show up as active on the [PSWS Website](https://pswsnetwork.caps.ua.edu/home)
