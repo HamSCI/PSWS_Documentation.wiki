@@ -14,7 +14,7 @@
 You have now configured the computer to automatically turn back on in case of a power outage, and set the internal fans to always run at full speed to prevent overheating
 
 ## Installing the Operating System
-Before we can set up any software, we need to install our OS of choice, Ubuntu. [On this site](https://ubuntu.com/download/server), download the newest version of Ubuntu Server; link to download the newest version of Ubuntu Server; the file will be an a .iso file, indicating it's a disk image
+Before you can set up any software, you need to install your OS of choice, Ubuntu. [On this site](https://ubuntu.com/download/server), download the newest version of Ubuntu Server; link to download the newest version of Ubuntu Server; the file will be an a .iso file, indicating it's a disk image
 
 ### Flashing the Installation Media
 If you're using a Windows operating system:
@@ -91,7 +91,7 @@ sudo apt upgrade
 After each command runs, you will see lots of text running across the screen, showing what it is doing. Wait until you see `[username]@[server-name]:~$` which is the terminal prompt that indicates you can enter a command again     
 
 3) After the updates are installed, run the following commands to disable a system component called snap:
-    * Snap is a type of software management tool; we don't want it running on our system because it will auto-update some programs which can cause issues with our automated scripts
+    * Snap is a type of software management tool; you don't want it running on your system because it will auto-update some programs which can cause issues with our automated scripts
 
 ```
 sudo apt autoremove --purge snapd gnome-software-plugin-snap
@@ -105,7 +105,7 @@ sudo apt-mark hold snapd
 sudo apt install btop nmap git tmux vim net-tools iputils-ping avahi-daemon libnss-mdns mdns-scan avahi-utils avahi-discover build-essential make cmake gcc libairspy-dev libairspyhf-dev libavahi-client-dev libbsd-dev libfftw3-dev libhackrf-dev libiniparser-dev libncurses5-dev libopus-dev librtlsdr-dev libusb-1.0-0-dev libusb-dev portaudio19-dev libasound2-dev uuid-dev rsync sox libsox-fmt-all opus-tools flac tcpdump libhdf5-dev libsamplerate-dev
 ```
 
-2) Next, we want to configure our system to run sudo command without needed a password, and to do this, we need to start by installing a text editor, such as neovim. Run the following commands:
+2) Next, you want to configure your system to run sudo commands without needed a password, and to do this, you need to start by installing a text editor, such as neovim. Run the following commands:
 
 ```
 sudo apt install neovim
@@ -117,7 +117,7 @@ wsprdaemon ALL=(ALL) NOPASSWD: ALL
 ```
 4) To escape insert mode, press **esc**. Then, to save what you've just edited, press **:** and then type `wq!`
      * w to save, q to quit, and ! to force the operation, since the directory is protected
-5) Next, we need to install git, which allows us to download the source code for wsprdaemon. Run:
+5) Next, you need to install git, which allows you to download the source code for wsprdaemon. Run:
 ```
 sudo apt install git
 ```
@@ -199,7 +199,7 @@ declare WSPR_SCHEDULE=(
 3) This is a generic configuration file; to modify it for you specific station, you need to edit a few lines of code:
   * Wherever you see \<Your Callsign>, replace it with your FCC issued call sign; if you don't have a call sign, you can use your university/club's call sign. If you have neither, you can use a short nickname
  * Next, replace \<Your Grid> with your geographic grid square, which you can find by going to [this website](https://levinecentral.com/ham/) and entering in your call sign or zip code to get your grid square. It will look like AA11aa
- * For the last lines we need to edit, you first need to set up a PSWS account:
+ * For the last lines you need to edit, you first need to set up a PSWS account:
     1) First by making a account at [Personal Space Weather Station Central Control System](https://pswsnetwork.caps.ua.edu/signup/) website. 
     2) Once your account is registered, head to the [Station Tab](https://pswsnetwork.caps.ua.edu/stations/stations/) and click the **Add New Station** button.
     3) Complete the form; only the station nickname and grid square are required
@@ -219,7 +219,7 @@ declare WSPR_SCHEDULE=(
         * Status: Identifies if the station is operational or inactive
         * Instrument Type: Select the type of radio from the drop-down menu; we are using a **rx888**
     7) Then, hit **Add Instrument** and take note of the instrument ID, which will look like 111
- * Now, we can edit the last parts of the configuration file. Change the GRAPE_PSWS_ID="\<Your Station ID>_<Your Instrument ID>" line to the ID number you just took note of; it should look something like **GRAPE_PSWS_ID="S000111_111"**. Then, change the GRAPE_PSWS_TOKEN="\<TokenFromPSWSsite>" to your token; should look something like **GRAPE_PSWS_TOKEN="t1q8kx36f18kz8c6g5k9"**
+ * Now, you can edit the last parts of the configuration file. Change the GRAPE_PSWS_ID="\<Your Station ID>_<Your Instrument ID>" line to the ID number you just took note of; it should look something like **GRAPE_PSWS_ID="S000111_111"**. Then, change the GRAPE_PSWS_TOKEN="\<TokenFromPSWSsite>" to your token; should look something like **GRAPE_PSWS_TOKEN="t1q8kx36f18kz8c6g5k9"**
    
 4) Once you have finished editing the configuration file , press **esc**, then **:** and then type `wq!` to save
 5) Then, run `./wsprdaemon.sh -V` again
@@ -242,7 +242,9 @@ sudo reboot now
 Once everything finishes up, you should get a prompt saying that the RX-888 MkII is not attached to a USB port.
 
 ### Setting up the GPS clock
-Before you connect your RX-888 receiver and your GPS clock to you PC, we need to set up the GPS's clock speed.
+Before connecting the RX-888 receiver to anything, there are some modifications to it that should be made, regarding it's thermal control and external clock. Details on those modifications can be found: **[WHERE]**
+
+After that, before you can connect your RX-888 and your GPS clock to you PC, you need to set up the GPS's clock speed.
 1) Head to the [Leobodnar website ](https://www.leobodnar.com/shop/index.php?main_page=index&cPath=107) on your personal computer, and select what model of GPS clock you have
 2) Scroll down instrument page until you find the download link for your GPS clock's configuration software. Download whatever software runs with your operating system
 3) Open the configuration software and then connect your GPS clock to your personal computer. Once they are connected, your GPS clock's LED will light up, and the configuration software will respond
