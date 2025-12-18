@@ -242,7 +242,7 @@ sudo reboot now
 Once everything finishes up, you should get a prompt saying that the RX-888 MkII is not attached to a USB port.
 
 ### Setting up the GPS clock
-Before connecting the RX-888 receiver to anything, there are some modifications to it that should be made, regarding it's thermal control and external clock. Details on those modifications can be found: **[WHERE]**
+Before connecting the RX-888 receiver to anything, there are some modifications to it that should be made; for our needs, we need a sampling clock with an accuracy of 10 mHz, which is higher what the RX-888 internal oscillator provides, so we need to connect the RX-888's circuit board to an external clock. Also, the RX-888 has poor thermal control, and can get very hot, which can be addressed by adding a large thermal pad to the bottom of the board. [The RX888 Clock Kit and Thermal Pad ](https://tapr.org/product/rx888-clock-kit-and-thermal-pad/) contains the supplies to make these modifications, and the manual for it is available online [RX888 Clock Kit Manual](https://turnislandsystems.com/wp-content/uploads/2024/05/RX888-Kit-2.pdf).
 
 After that, before you can connect your RX-888 and your GPS clock to you PC, you need to set up the GPS's clock speed.
 1) Head to the [Leobodnar website ](https://www.leobodnar.com/shop/index.php?main_page=index&cPath=107) on your personal computer, and select what model of GPS clock you have
