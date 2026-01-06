@@ -3,27 +3,28 @@
 # Installing wsprdaemon: 
 
 ## BIOS Settings
-1) Begin by plugging in the Beelink computer, and connecting it using an HDMI or Display Port to your monitor
-2) Power on the PC, and then quickly tap **Delete** on the keyboard. This will bring you to the BIOS setup screen
-   * If it doesn't, it's likely because you didn't hit **Delete** fast enough, and your monitor's default operating system booted up instead. Shutdown the PC, and try again
-3) On the BIOS setup screen, using the arrow keys to open the **Advanced tab**. Move down to **Smart Fan Function** then press **Enter** to enter the sub menu. From there, select **Smart CPU_Fan Mode** using again **Enter**, and then move the cursor up to **Full on Mode** and select it
-4) Press **Escape** to exit the sub menus, until you return to the Advanced tab again
-5) Now, move down to **Ac Power Loss Options** and press **Enter**. Enter over **Ac Loss Control**, move the cursor down to **Always On** and select it
-6) Return to the **Advanced Tab**. Then, move to the **Save & Exit** tab, move down to **Save Changes and Exit**, and select **Yes** to confirm the changes
+1) Begin by plugging in the Beelink computer, and connecting it using an HDMI or Display Port to your monitor. 
+2) Then, plug a keyboard into the monitor; no mouse required!
+3) Power on the PC, and then quickly tap **Delete** on the keyboard. This will bring you to the BIOS setup screen
+   * If it doesn't, it's likely because you didn't hit **Delete** fast enough, and your PC's default operating system booted up instead. Shutdown the PC, and try again
+4) On the BIOS setup screen, using the arrow keys to open the **Advanced tab**. Move down to **Smart Fan Function** then press **Enter** to enter the sub menu. From there, select **Smart CPU_Fan Mode** using again **Enter**, and then move the cursor up to **Full on Mode** and select it
+5) Press **Escape** to exit the sub menus, until you return to the Advanced tab again
+6) Now, move down to **Ac Power Loss Options** and press **Enter**. Enter over **Ac Loss Control**, move the cursor down to **Always On** and select it
+7) Return to the **Advanced Tab**. Then, move to the **Save & Exit** tab, move down to **Save Changes and Exit**, and select **Yes** to confirm the changes
 
 You have now configured the computer to automatically turn back on in case of a power outage, and set the internal fans to always run at full speed to prevent overheating
 
 ## Installing the Operating System
-Before you can set up any software, you need to install your OS of choice, Ubuntu. [On this site](https://ubuntu.com/download/server), download the newest version of Ubuntu Server; link to download the newest version of Ubuntu Server; the file will be an a .iso file, indicating it's a disk image
+Before you can set up any software, you need to install the required OS, Ubuntu. [On this site](https://ubuntu.com/download/server), download a LTS 24.04 version of Ubuntu; the file will be an a .iso file, indicating it's a disk image
 
 ### Flashing the Installation Media
 If you're using a Windows operating system:
 1) Download [Rufus](https://rufus.ie/en/) onto your personal computer
-2) Then, plug in a USB flash grab (with at least 8 GB) into your computer
+2) Then, plug in a USB flash drive (with at least 8 GB) into your computer
 3) Next, open Rufus and press the **Select** Button towards the top of the screen, navigate to the Ubuntu disk image and select it
 4) Then, select your flash drive from the **Device** drop down menu
 5) Then, make sure that under **File System** that Fat32 is selected rather than NTFS
-6) Now select the **Start** button on the bottom right. Eject the USB when the operation is complete and remove the flash drive
+6) Now select the **Start** button on the bottom right. Eject the USB drive when the operation is complete and remove the flash drive
    * Select **OK** to the prompt telling you the flash drive will be erased
    * You might see a screen after that offering different ways the drive can be formatted; select the default
 
@@ -38,7 +39,7 @@ If you're using a Mac/Linux operating system:
 
 
 ### Starting the OS Installation
-1) Plug in the flash drive, and a keyboard into the computer you'll be running the server on. Make sure the computer is turned off when you do. 
+1) Plug in the flash drive into the computer you'll be running the server on. Make sure the computer is turned off when you do. 
 2) Now, turn on the computer, then immediately and repeatedly press the **F7** Button 
    * If you are using a computer other than the recommended Beelink mini PC, look up what the hotkey is to enter that computer's Boot Menu
 3) In the Boot Menu, select the USB flash drive
@@ -71,8 +72,8 @@ If you're using Wifi:
     * We recommend setting the username to be wsprdaemon, but no matter what you set the username and password to, make sure to write them down
 7) On the next page, you will be asked about upgrading to ubuntu pro. Keep the default option, **Skip for Now** and continue
 8) **Next, you will see a menu for SSH configuration. If you have a VPN, you can set this up so that you can SSH into the PC from your personal computer, but it is not required** 
-9) Next, you will see a screen that may list third party drivers. Select any if applicable, and select **Continue**
-10) The next screen will list several extra software that can be installed on the system. These should not be installed, so you can select **Done**
+9) Next, you will see a screen that may list third party drivers. Select any if applicable (if you have any additional hardware connected to the system), and select **Continue**
+10) The next screen will list several extra software that can be installed on the system. These should **not** be installed, so you can select **Done**
 11) The system will now start installing. This process may take 5-10 minutes. When it's finished, a button will appear that says **Reboot Now**. Select it
 12) Then, you will see a screen saying "Please remove the installation media then press enter". Remove the flash drive, then press **Enter** to restart the system
 
@@ -129,11 +130,11 @@ cd wsprdaemon
 ./wsprdaemon.sh -V
 ```
 ### Configuring wsprdaemon 
-1) Making sure you are in you're in your newly cloned wsprdaemon directory, run the following code to open the configuration file in the text editor
+1) Making sure you are in you're in your newly cloned wsprdaemon directory (it should look like: ), run the following code to open the configuration file in the text editor
 ```
 nvim wsprdaemon.conf
 ```
-2) Press **i** to enter the insert/editing mode, and edit the file to copy the following code:
+2) Press **i** to enter the insert/editing mode, and edit the file to contain the following code:
   * If there is other information already in the wsprdaemon.conf file, you can delete it. You just need what we have here
 ```
 #!/bin/bash
@@ -212,8 +213,8 @@ declare WSPR_SCHEDULE=(
    5) Then, select your station, and take note of it's Token, which is the secret key for server identification and authentication. It will be a long string of letters and numbers
    6) Then, at the bottom of this page, select **Add New Instrument**, and fill out that form; only instrument and instrument type are required:
         * Instrument: Describe your instrument; for us here, write something like **RX-888 MK II - Beelink Mini PC**
-        * Date Instrumentation Added: The date that the server is fully operational
-        * Date Instrumentation Removed: The date you shut down the server
+        * Date Instrument Added: The date you connect your instrument to the PSWS server 
+        * Date Instrument Removed: The date you shut down your instrument, disconnecting from the PSWS server
         * Nickname: Good to do if you have multiple of the same instruments for identification
         * Serial Number: Serial Number of your instrument
         * Status: Identifies if the station is operational or inactive
@@ -241,22 +242,22 @@ sudo reboot now
 
 Once everything finishes up, you should get a prompt saying that the RX-888 MkII is not attached to a USB port.
 
-### Setting up the GPS clock
+### Setting up the GPS Disciplined Oscillator
 Before connecting the RX-888 receiver to anything, there are some modifications to it that should be made; for our needs, we need a sampling clock with an accuracy of 10 mHz, which is higher what the RX-888 internal oscillator provides, so we need to connect the RX-888's circuit board to an external clock. Also, the RX-888 has poor thermal control, and can get very hot, which can be addressed by adding a large thermal pad to the bottom of the board. [The RX888 Clock Kit and Thermal Pad ](https://tapr.org/product/rx888-clock-kit-and-thermal-pad/) contains the supplies to make these modifications, and the manual for it is available online [RX888 Clock Kit Manual](https://turnislandsystems.com/wp-content/uploads/2024/05/RX888-Kit-2.pdf).
 
-After that, before you can connect your RX-888 and your GPS clock to you PC, you need to set up the GPS's clock speed.
-1) Head to the [Leobodnar website ](https://www.leobodnar.com/shop/index.php?main_page=index&cPath=107) on your personal computer, and select what model of GPS clock you have
-2) Scroll down instrument page until you find the download link for your GPS clock's configuration software. Download whatever software runs with your operating system
-3) Open the configuration software and then connect your GPS clock to your personal computer. Once they are connected, your GPS clock's LED will light up, and the configuration software will respond
+After that, before you can connect your RX-888 and your GPS Disciplined Oscillator to you PC, you need to set up the GPS's clock speed.
+1) Head to the [Leobodnar website ](https://www.leobodnar.com/shop/index.php?main_page=index&cPath=107) on your personal computer, and select what model of GPS Disciplined Oscillator you have
+2) Scroll down instrument page until you find the download link for your GPS's configuration software. Download whatever software runs with your operating system
+3) Open the configuration software and then connect your GPS to your personal computer. Once they are connected, your GPS's LED will light up, and the configuration software will respond
 4) In the configuration software, there will be a box labeled OUT1. In that box, type 27000000, and then hit **Set**
    * This sets the clock to 27MHz output which is the required frequency for the RX-888.
-5) Then, unplug the GPS clock from your personal computer, then attach it via it's OUTPUT 1 knob to the RX-888. Then, connect both the GPS clock and the RX-888 to the Beelink PC via the Beelink's USB ports. It should like something like this:
+5) Then, unplug the GPS Disciplined Oscillator from your personal computer, then attach it via it's OUTPUT 1 SMA connector to the RX-888. Then, connect both the GPS clock and the RX-888 to the Beelink PC via the Beelink's USB ports. It should like something like this:
 <img width="587" height="452" alt="receiever_set_up" src="https://github.com/user-attachments/assets/dd2b84b2-76e6-4eae-8298-34fe18f3b457" />
 
-_Schematic of the receiver set up: the Beelink PC, RX-888 Receiver, and the GPS Clock are all labeled, and the connections between them are color-coded with small dots on the wire: yellow for the Clock-Receiver cord, red for the Clock-PC cord, and green for the Receiver-PC cord_
+_Schematic of the receiver set up: the Beelink PC, RX-888 Receiver, and the GPS Disciplined Oscillator are all labeled, and the connections between them are color-coded with small dots on the wire: yellow for the Oscillator-Receiver cord, red for the Oscillator-PC cord, and green for the Receiver-PC cord_
 
-### Setting up the PSWS
-1) After connecting the GPS clock and the RX-888, run `./wsprdaemon.sh -V` again:
+### Setting up WSPRDaemon to run on the PSWS Computer
+1) After connecting the GPS oscillator and the RX-888, run `./wsprdaemon.sh -V` again:
 2) **UNFINISHED: ONCE I CAN CONNECT TO THE PSWS SERVER, FINISH THIS SECTION**
 3) Then, run the following code:
 ```
@@ -278,7 +279,5 @@ This time, it should print out the version number on the console.
    * If you run into any errors, you can reference the [wsprdaemon Operation Guide](https://hamsci.jmclynch.org/operation.html)
 7) Then, to confirm that the server is running, run 'wds' into the console. Then, you should get a display like this:
 <img width="405" height="633" alt="image_17" src="https://github.com/user-attachments/assets/b338168c-2bf6-4fc3-b3df-4237451ac2f0" />
-
-To further confirm, go on a browser on your own computer and type in the url: http://hostname:8081/, replacing 'hostname' with your server's host name (the name after the @ in wsprdaemon@hostname in your server's console). This should bring you to an interactive web page running locally on the server allowing you to view the signals it is decoding. 
 
 Your server should also now show up as active on the [PSWS Website](https://pswsnetwork.caps.ua.edu/home)
