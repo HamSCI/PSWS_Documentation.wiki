@@ -130,7 +130,7 @@ cd wsprdaemon
 ./wsprdaemon.sh -V
 ```
 ### Configuring wsprdaemon 
-1) Making sure you are in you're in your newly cloned wsprdaemon directory (it should look like: `hostname@username:~/wsprdaemon$` ), run the following code to open the configuration file in the text editor
+1) Making sure you are in you're in your newly cloned wsprdaemon directory (it should look like: `[username]@[server-name]:~/wsprdaemon$` ), run the following code to open the configuration file in the text editor
 ```
 nvim wsprdaemon.conf
 ```
