@@ -52,7 +52,7 @@ If a bunch of text flies up the screen, everything is working well!
 8) Move the cursor down to select done using **Enter**
 
 ### Connecting to Wifi/Internet
-If you are using Ethernet, you can simply connect the Ethernet cable to the Beelink computer, and skip the rest of this step
+If you are using Ethernet, you can simply connect the Ethernet cable to the Beelink computer, and skip to part four of this section
 If you're using Wifi:
 1) On the next screen, you should see a section called "wlo1" and text underneath it saying disabled. Underneath that is some text that looks like _12:34:a5:b6:7c_, but with different values. This is the MAC address of the computer: write down this number and save it for later
 2) Then, move the cursor up to **"wlo1"** and press **Space** to select it. Move the cursor to **Edit Wifi** and press **Space**, then move the cursor down to **Choose a visible network** and press **Space**
