@@ -9,7 +9,7 @@
    * If it doesn't, it's likely because you didn't hit **Delete** fast enough, and your PC's default operating system booted up instead. Shutdown the PC, and try again
 4) On the BIOS setup screen, using the arrow keys to open the **Advanced tab**. Move down to **Smart Fan Function** then press **Enter** to enter the sub menu. From there, select **Smart CPU_Fan Mode** using again **Enter**, and then move the cursor up to **Full on Mode** and select it
 5) Press **Escape** to exit the sub menus, until you return to the Advanced tab again
-6) Now, move down to **Ac Power Loss Options** and press **Enter**. Enter over **Ac Loss Control**, move the cursor down to **Always On** and select it
+6) Now, move down to **AMD CBS** and press **Enter** into the sub menu, then select **FCH Common Options**, then move down to **Ac Power Loss Options** and press **Enter**. Enter over **Ac Loss Control**, move the cursor down to **Always On** and select it
 7) Return to the **Advanced Tab**. Then, move to the **Save & Exit** tab, move down to **Save Changes and Exit**, and select **Yes** to confirm the changes
 
 You have now configured the computer to automatically turn back on in case of a power outage, and set the internal fans to always run at full speed to prevent overheating
