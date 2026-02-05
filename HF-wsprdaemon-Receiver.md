@@ -257,15 +257,17 @@ _Schematic of the receiver set up: the Beelink PC, RX-888 Receiver, and the GPS 
 
 ### Setting up WSPRDaemon to run on the PSWS Computer
 1) After connecting the GPS oscillator and the RX-888, run `./wsprdaemon.sh -V` again:
-2) **UNFINISHED: ONCE I CAN CONNECT TO THE PSWS SERVER, FINISH THIS SECTION**
-3) Then, run the following code:
+2) Now, you should not get any more errors but you should get a prompt asking ``Enter file in which to save the key (/home/wsprdaemon/.ssh/id_ed25519):``.
+When you get here, press **Enter** 3 or 4 times, including when it asks for a passphrase.
+3) Currently, as of January 2026, PSWS website is still under construction and is having issues with setting up new server/station accounts. So as of now, to get your station online, you must email **wdengelke@retiree.ua.edu** with the SSH public key that the program has just generated and let him know your station details.
+4) Then, run the following code:
 ```
 sudo systemctl enable radiod@rx888-wsprdaemon
 sudo systemctl enable ft8-decode.service
 sudo systemctl enable ft4-decode.service
 sudo reboot now
 ```
-4) Then, run the following code again:
+5) Then, run the following code again:
 ```
  cd ~/wsprdaemon
  ./wsprdaemon.sh -V 
@@ -273,10 +275,10 @@ sudo reboot now
 
 This time, it should print out the version number on the console. 
 
-5) Once that happens, run `wd -A` in the console, which will start wsprdaemon and add it as a login item to start when the server turns on
-6) Then, run `wdg p` to initialize the PSWS recording,
+6) Once that happens, run `wd -A` in the console, which will start wsprdaemon and add it as a login item to start when the server turns on
+7) Then, run `wdg p` to initialize the PSWS recording,
    * If you run into any errors, you can reference the [wsprdaemon Operation Guide](https://hamsci.jmclynch.org/operation.html)
-7) Then, to confirm that the server is running, run 'wds' into the console. Then, you should get a display like this:
+8) Then, to confirm that the server is running, run 'wds' into the console. Then, you should get a display like this:
 <img width="405" height="633" alt="image_17" src="https://github.com/user-attachments/assets/b338168c-2bf6-4fc3-b3df-4237451ac2f0" />
 
 Your server should also now show up as active on the [PSWS Website](https://pswsnetwork.caps.ua.edu/home)
