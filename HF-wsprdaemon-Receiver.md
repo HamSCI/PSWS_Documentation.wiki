@@ -278,7 +278,7 @@ This time, it should print out the version number on the console.
 6) Once that happens, run `wd -A` in the console, which will start wsprdaemon and add it as a login item to start when the server turns on
 7) Then, run `wdg p` to initialize the PSWS recording,
    * If you run into any errors, you can reference the [wsprdaemon Operation Guide](https://hamsci.jmclynch.org/operation.html)
-8) Then, to confirm that the server is running, run 'wds' into the console. Then, you should get a display like this:
+8) Then, to confirm that the server is running, run `wds` into the console. Then, you should get a display like this:
 <img width="405" height="633" alt="image_17" src="https://github.com/user-attachments/assets/b338168c-2bf6-4fc3-b3df-4237451ac2f0" />
 
 Your server should also now show up as active on the [PSWS Website](https://pswsnetwork.caps.ua.edu/home)
