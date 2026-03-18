@@ -1,5 +1,3 @@
-# What is the HF wsprdaemon Receiver?
-
 # Installing wsprdaemon: 
 
 ## BIOS Settings
