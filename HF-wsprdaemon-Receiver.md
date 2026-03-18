@@ -1,13 +1,13 @@
 # Installing wsprdaemon: 
 
 ## BIOS Settings
-1) Begin by plugging in the Beelink computer, and connecting it using an HDMI or Display Port to your monitor. 
-2) Then, plug a keyboard into the monitor; no mouse required!
-3) Power on the PC, and then quickly tap **Delete** on the keyboard. This will bring you to the BIOS setup screen
-   * If it doesn't, it's likely because you didn't hit **Delete** fast enough, and your PC's default operating system booted up instead. Shutdown the PC, and try again
-4) On the BIOS setup screen, using the arrow keys to open the **Advanced tab**. Move down to **Smart Fan Function** then press **Enter** to enter the sub menu. From there, select **Smart CPU_Fan Mode** using again **Enter**, and then move the cursor up to **Full on Mode** and select it
-5) Press **Escape** to exit the sub menus, until you return to the Advanced tab again
-6) Now, move down to **AMD CBS** and press **Enter** into the sub menu, then select **FCH Common Options**, then move down to **Ac Power Loss Options** and press **Enter**. Enter over **Ac Loss Control**, move the cursor down to **Always On** and select it
+1) Begin by plugging in the Beelink computer, and connecting it with an HDMI or Display Port to your monitor. 
+2) Then, plug a keyboard into the monitor; no mouse required
+3) Power on the PC, and then quickly hit **Delete** on the keyboard. This will bring you to the BIOS setup screen
+   * If it doesn't bring you there, it's likely because you didn't hit **Delete** fast enough, and your PC's default operating system booted up instead. Shutdown the PC, and try again
+4) On the BIOS setup screen, use the arrow keys to open the **Advanced tab**. Move down to **Smart Fan Function** then press **Enter** to enter the sub menu. From there, select **Smart CPU_Fan Mode** using again **Enter** and then move the cursor up to **Full on Mode** and select it
+5) Press **Escape** to exit the sub menus until you return to the Advanced tab again
+6) Now, move down to **AMD CBS** and press **Enter** into the sub menu, then select **FCH Common Options**. Then move down to **Ac Power Loss Options** and press **Enter**. Enter over **Ac Loss Control**, move the cursor down to **Always On** and select it
 7) Return to the **Advanced Tab**. Then, move to the **Save & Exit** tab, move down to **Save Changes and Exit**, and select **Yes** to confirm the changes
 
 You have now configured the computer to automatically turn back on in case of a power outage, and set the internal fans to always run at full speed to prevent overheating
@@ -19,15 +19,15 @@ Before you can set up any software, you need to install the required OS, Ubuntu.
 If you're using a Windows operating system:
 1) Download [Rufus](https://rufus.ie/en/) onto your personal computer
 2) Then, plug in a USB flash drive (with at least 8 GB) into your computer
-3) Next, open Rufus and press the **Select** Button towards the top of the screen, navigate to the Ubuntu disk image and select it
+3) Next, open Rufus and press the **Select** Button towards the top of the screen, navigate to the Ubuntu disk image, and select it
 4) Then, select your flash drive from the **Device** drop down menu
-5) Then, make sure that under **File System** that Fat32 is selected rather than NTFS
+5) Make sure that under **File System** that Fat32 is selected rather than NTFS
 6) Now select the **Start** button on the bottom right. Eject the USB drive when the operation is complete and remove the flash drive
    * Select **OK** to the prompt telling you the flash drive will be erased
    * You might see a screen after that offering different ways the drive can be formatted; select the default
 
 
-If you're using a Mac/Linux operating system:
+If you're using a Mac or Linux operating system:
 1) Download [Balena Etcher](https://etcher.balena.io/#download-etcher) onto your personal computer
 2) Then, plug in a USB flash grab (with at least 8 GB) into your computer
 3) Next, select **Flash from File** which will open a file browser window; navigate to the Ubuntu disk image and select it
@@ -37,12 +37,12 @@ If you're using a Mac/Linux operating system:
 
 
 ### Starting the OS Installation
-1) Plug in the flash drive into the computer you'll be running the server on. Make sure the computer is turned off when you do. 
+1) Plug in the flash drive into the Beelink. Make sure the computer is turned off when you do. 
 2) Now, turn on the computer, then immediately and repeatedly press the **F7** Button 
    * If you are using a computer other than the recommended Beelink mini PC, look up what the hotkey is to enter that computer's Boot Menu
 3) In the Boot Menu, select the USB flash drive
    * If the screen shows an option that says UEFI and one that doesn't, select the **UEFI** option
-4) Now the computer should be starting up, and you should see a menu with a list of options. Select the one labeled **Try or Install Ubuntu Server with Enter**
+4) Now the computer should start up, and you should see a menu with a list of options. Select the one labeled **Try or Install Ubuntu Server** with **Enter**
 If a bunch of text flies up the screen, everything is working well! 
 5) After, you'll be shown a screen that gives your language options; use the arrow keys to move the cursor, and use the **Space** bar to select **English** 
 6) Next, you'll see a menu to select your Keyboard layout. Leave the default options, and select done with **Space**
@@ -61,15 +61,15 @@ If you are using Ethernet, you can simply connect the Ethernet cable to the Beel
 ### Finishing Installation
 1) You will likely get a message asking if you would like to update the installer. Move the cursor up to **Update to the new installer** and select it with **Space**
 2) You may need to wait a few minutes, then you will see a screen asking for the storage configuration. Move down to de-select the option labeled **Set up this disk as an LVM group** using **Space**
-   * Make sure there is no X in the brackets
+   * Make sure there is no X in the brackets here
 3) Leave the **Use an entire disk** option enabled; this will erase the whole internal drive of the computer. Then, select **Done**
 4) Next, you will see a summary of the storage configuration. Select **Done** 
 5) Next, you will see a warning confirming destructive action, move the cursor to **Continue** and select it with **Space**
 6) Next, you'll be prompted to set up the default account. Once you've made your choices, select **Done**
     * We recommend setting the username to be wsprdaemon, but no matter what you set the username and password to, make sure to write them down
-7) On the next page, you will be asked about upgrading to ubuntu pro. Keep the default option, **Skip for Now** and continue
-8) **Next, you will see a menu for SSH configuration. If you have a VPN, you can set this up so that you can SSH into the PC from your personal computer, but it is not required** 
-9) Next, you will see a screen that may list third party drivers. Select any if applicable (if you have any additional hardware connected to the system), and select **Continue**
+7) On the next page, you will be asked about upgrading to ubuntu pro. Keep the default option with **Skip for Now** and continue
+8) Next, you will see a menu for SSH configuration. If you have a VPN, you can set this up so that you can SSH into the PC from your personal computer, but it is not required
+9) Next, you will see a screen that may list third party drivers. Select any if applicable (if you have any additional hardware connected to the system, for example), and select **Continue**
 10) The next screen will list several extra software that can be installed on the system. These should **not** be installed, so you can select **Done**
 11) The system will now start installing. This process may take 5-10 minutes. When it's finished, a button will appear that says **Reboot Now**. Select it
 12) Then, you will see a screen saying "Please remove the installation media then press enter". Remove the flash drive, then press **Enter** to restart the system
@@ -114,7 +114,7 @@ sudo nvim /etc/sudoers.d/wsprsudo
 wsprdaemon ALL=(ALL) NOPASSWD: ALL
 ```
 4) To escape insert mode, press **esc**. Then, to save what you've just edited, press **:** and then type `wq!`
-     * w to save, q to quit, and ! to force the operation, since the directory is protected
+     * w is to save, q is to quit, and ! is to force the operation, since the directory is protected
 5) Next, you need to install git, which allows you to download the source code for wsprdaemon. Run:
 ```
 sudo apt install git
@@ -178,11 +178,11 @@ declare WSPR_SCHEDULE_only_rx888=(
 ### Default to use the WSPR_SCHEDULE_only_rx888 schedule
 declare WSPR_SCHEDULE=( "${WSPR_SCHEDULE_only_rx888[@]}" )
 ```
-2) To modify these template for you specific station, you need to edit a few lines of code:
-  * Uncomment **Line 5**, and replace "\<YOUR_REPORTER_ID>" with your FCC issued call sign; if you don't have a call sign, you can use your university/club's call sign. If you have neither, you can use a short nickname
+2) To modify this template for your station, you need to edit a few lines of code:
+  * Uncomment **Line 5**, and replace "\<YOUR_REPORTER_ID>" with your FCC issued call sign; if you don't have a personal call sign, you can use your university/club's call sign. If you have neither, you can use a short nickname
  * Uncomment **Line 6**, and replace \"<YOUR_GRID>" with your geographic grid square, which you can find by going to [this website](https://levinecentral.com/ham/) and entering in your call sign or zip code to get your grid square. It will look like AA11aa
- * On **Line 14**, you can optionally modify ANTENNA_DESCRIPTION with the information about your antenna; if you don't keep it set to "\<NOT_DEFINED>"
- * For the next lines you need to edit, you first need to set up a PSWS account:
+ * On **Line 14**, you can optionally modify ANTENNA_DESCRIPTION with information about your antenna; if you don't, keep it set to "\<NOT_DEFINED>"
+ * For your next edits, you first need to set up a PSWS account:
     1) First by making a account at [Personal Space Weather Station Central Control System](https://pswsnetwork.caps.ua.edu/signup/) website. 
     2) Once your account is registered, head to the [Station Tab](https://pswsnetwork.caps.ua.edu/stations/stations/) and click the **Add New Station** button.
     3) Complete the form; only the station nickname and grid square are required
@@ -277,7 +277,7 @@ Once everything finishes up, you should get a prompt saying that the RX-888 MkII
 ### Setting up the GPS Disciplined Oscillator
 Before connecting the RX-888 receiver to anything, there are some modifications to it that should be made; for our needs, we need a sampling clock with an accuracy of 10 mHz, which is higher what the RX-888 internal oscillator provides, so we need to connect the RX-888's circuit board to an external clock. Also, the RX-888 has poor thermal control, and can get very hot, which can be addressed by adding a large thermal pad to the bottom of the board. [The RX888 Clock Kit and Thermal Pad ](https://tapr.org/product/rx888-clock-kit-and-thermal-pad/) contains the supplies to make these modifications, and the manual for it is available online [RX888 Clock Kit Manual](https://turnislandsystems.com/wp-content/uploads/2024/05/RX888-Kit-2.pdf).
 
-After that, before you can connect your RX-888 and your GPS Disciplined Oscillator to you PC, you need to set up the GPS's clock speed.
+Then, before you can connect your RX-888 and your GPS Disciplined Oscillator to you PC, you need to set up the GPS's clock speed.
 1) Head to the [Leobodnar website ](https://www.leobodnar.com/shop/index.php?main_page=index&cPath=107) on your personal computer, and select what model of GPS Disciplined Oscillator you have
 2) Scroll down instrument page until you find the download link for your GPS's configuration software. Download whatever software runs with your operating system
 3) Open the configuration software and then connect your GPS to your personal computer. Once they are connected, your GPS's LED will light up, and the configuration software will respond
