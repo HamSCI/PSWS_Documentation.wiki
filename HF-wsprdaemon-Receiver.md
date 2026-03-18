@@ -204,8 +204,8 @@ declare WSPR_SCHEDULE=( "${WSPR_SCHEDULE_only_rx888[@]}" )
         * Instrument Type: Select the type of radio from the drop-down menu; we are using a **rx888**
     6) Then, hit **Add Instrument** and take note of the instrument ID, which will look like 111
  * After setting up your PSWS account: 
-    * Uncomment **line 19** and replace "\<PSWS_STATION_ID>" with your station's ID
-    * Uncomment **line 20** and replace "\<PSWS_DEVICE_ID>" with you instrument ID
+      * Uncomment **line 19** and replace "\<PSWS_STATION_ID>" with your station's ID
+      * Uncomment **line 20** and replace "\<PSWS_DEVICE_ID>" with you instrument ID
 * Lastly, Uncomment **line 27**, SIGNAL_LEVEL_UPLOAD_GRAPHS="YES"
 
 After modifications, you file should look something like:
