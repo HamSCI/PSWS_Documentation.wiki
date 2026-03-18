@@ -181,9 +181,9 @@ declare WSPR_SCHEDULE_only_rx888=(
 declare WSPR_SCHEDULE=( "${WSPR_SCHEDULE_only_rx888[@]}" )
 ```
 2) To modify these template for you specific station, you need to edit a few lines of code:
-  * Uncomment **line 5**, and replace "\<YOUR_REPORTER_ID>" with your FCC issued call sign; if you don't have a call sign, you can use your university/club's call sign. If you have neither, you can use a short nickname
- * Uncomment **line 6**, and replace \"<YOUR_GRID>" with your geographic grid square, which you can find by going to [this website](https://levinecentral.com/ham/) and entering in your call sign or zip code to get your grid square. It will look like AA11aa
- * On **line 14**, you can optionally modify ANTENNA_DESCRIPTION with the information about your antenna; if you don't keep it set to "\<NOT_DEFINED>"
+  * Uncomment **Line 5**, and replace "\<YOUR_REPORTER_ID>" with your FCC issued call sign; if you don't have a call sign, you can use your university/club's call sign. If you have neither, you can use a short nickname
+ * Uncomment **Line 6**, and replace \"<YOUR_GRID>" with your geographic grid square, which you can find by going to [this website](https://levinecentral.com/ham/) and entering in your call sign or zip code to get your grid square. It will look like AA11aa
+ * On **Line 14**, you can optionally modify ANTENNA_DESCRIPTION with the information about your antenna; if you don't keep it set to "\<NOT_DEFINED>"
  * For the next lines you need to edit, you first need to set up a PSWS account:
     1) First by making a account at [Personal Space Weather Station Central Control System](https://pswsnetwork.caps.ua.edu/signup/) website. 
     2) Once your account is registered, head to the [Station Tab](https://pswsnetwork.caps.ua.edu/stations/stations/) and click the **Add New Station** button.
@@ -204,9 +204,9 @@ declare WSPR_SCHEDULE=( "${WSPR_SCHEDULE_only_rx888[@]}" )
         * Instrument Type: Select the type of radio from the drop-down menu; we are using a **rx888**
     6) Then, hit **Add Instrument** and take note of the instrument ID, which will look like 111
  * After setting up your PSWS account: 
-      * Uncomment **line 19** and replace "\<PSWS_STATION_ID>" with your station's ID
-      * Uncomment **line 20** and replace "\<PSWS_DEVICE_ID>" with you instrument ID
-* Lastly, Uncomment **line 27**, SIGNAL_LEVEL_UPLOAD_GRAPHS="YES"
+      * Uncomment **Line 19** and replace "\<PSWS_STATION_ID>" with your station's ID
+      * Uncomment **Line 20** and replace "\<PSWS_DEVICE_ID>" with you instrument ID
+* Lastly, Uncomment **Line 27**, SIGNAL_LEVEL_UPLOAD_GRAPHS="YES"
 
 After modifications, you file should look something like:
 
