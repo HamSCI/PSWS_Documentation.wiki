@@ -136,13 +136,11 @@ nvim wsprdaemon.conf
 The template should look something like this:
 ```
 #!/bin/bash
-#### The previous line signals to the vim editor that it should use its 'bash' editing mode when editing this file
-#!/bin/bash
 
 ### These first two bash variables *must* be changed from their default values.
 ### To do so, uncomment the following two lines by removing the leading '#' and change the "<....>" fields
-WSPRNET_REPORTER_ID="<YOUR_REPORTER_ID>" #Ex. WSPRNET_REPORTER_ID="K2MFF" (NJIT's FCC Callsign)
-REPORTER_GRID="<YOUR_GRID>" #Ex. REPORTER_GRID="FN20vr" (NJIT's GRID Location)
+# WSPRNET_REPORTER_ID="<YOUR_REPORTER_ID>
+# REPORTER_GRID="<YOUR_GRID>" #Ex. REPORTER_GRID="FN20vr" (NJIT's GRID Location)
 
 
 WSPRNET_REPORTER_ID="${WSPRNET_REPORTER_ID-<NOT_DEFINED>}"           ### The ID of spots uploaded to wsprnet.org by this site
@@ -152,8 +150,8 @@ ANTENNA_DESCRIPTION="<NOT_DEFINED>"   ### If defined, this is included in the re
 KA9Q_WEB_TITLE="${WSPRNET_REPORTER_ID}_@${REPORTER_GRID}_${ANTENNA_DESCRIPTION}"
 
 # WD stations contirbuting to the HamSCI.org Personal Space Weather Project obtain these values from their dashboard at https://pswsnetwork.caps.ua.edu
-PSWS_STATION_ID="<PSWS_STATION_ID>" #Ex. PSWS_STATION_ID="S000333"
-PSWS_DEVICE_ID="<PSWS_DEVICE_ID>" #Ex. PSWS_DEVICE_ID="352"
+# PSWS_STATION_ID="<PSWS_STATION_ID>" 
+# PSWS_DEVICE_ID="<PSWS_DEVICE_ID>"
 
 ## The default is to upload extented spot and background noise level data to wsprdaemon.org.  These are small files, so they add little to the site's Internet bandwidth usage
 # SIGNAL_LEVEL_UPLOAD="no"
@@ -182,10 +180,11 @@ declare WSPR_SCHEDULE_only_rx888=(
 ### Default to use the WSPR_SCHEDULE_only_rx888 schedule
 declare WSPR_SCHEDULE=( "${WSPR_SCHEDULE_only_rx888[@]}" )
 ```
-3) This is a generic configuration file; to modify it for you specific station, you need to edit a few lines of code:
-  * Wherever you see \<Your Callsign>, replace it with your FCC issued call sign; if you don't have a call sign, you can use your university/club's call sign. If you have neither, you can use a short nickname
- * Next, replace \<Your Grid> with your geographic grid square, which you can find by going to [this website](https://levinecentral.com/ham/) and entering in your call sign or zip code to get your grid square. It will look like AA11aa
- * For the last lines you need to edit, you first need to set up a PSWS account:
+2) To modify these template for you specific station, you need to edit a few lines of code:
+  * Uncomment line 5, and replace "\<YOUR_REPORTER_ID>" with your FCC issued call sign; if you don't have a call sign, you can use your university/club's call sign. If you have neither, you can use a short nickname
+ * Uncomment line 6, and replace \"<YOUR_GRID>" with your geographic grid square, which you can find by going to [this website](https://levinecentral.com/ham/) and entering in your call sign or zip code to get your grid square. It will look like AA11aa
+ * On line 14, you can optionally modify ANTENNA_DESCRIPTION with the information about your antenna; if you don't keep it set to "\<NOT_DEFINED>"
+ * For the net xlines you need to edit, you first need to set up a PSWS account:
     1) First by making a account at [Personal Space Weather Station Central Control System](https://pswsnetwork.caps.ua.edu/signup/) website. 
     2) Once your account is registered, head to the [Station Tab](https://pswsnetwork.caps.ua.edu/stations/stations/) and click the **Add New Station** button.
     3) Complete the form; only the station nickname and grid square are required
@@ -195,8 +194,7 @@ declare WSPR_SCHEDULE=( "${WSPR_SCHEDULE_only_rx888[@]}" )
         * Antenna: Specify what type of antennas you have installed at your site
         * Finish by adding your address and contact info, then hit **Add Station**
    4) Once the Stations page reloads, select **View My Stations**, and then take note of your Station ID; it will look like S000111
-   5) Then, select your station, and take note of it's Token, which is the secret key for server identification and authentication. It will be a long string of letters and numbers
-   6) Then, at the bottom of this page, select **Add New Instrument**, and fill out that form; only instrument and instrument type are required:
+   5) Then, at the bottom of this page, select **Add New Instrument**, and fill out that form; only instrument and instrument type are required:
         * Instrument: Describe your instrument; for us here, write something like **RX-888 MK II - Beelink Mini PC**
         * Date Instrument Added: The date you connect your instrument to the PSWS server 
         * Date Instrument Removed: The date you shut down your instrument, disconnecting from the PSWS server
@@ -204,11 +202,63 @@ declare WSPR_SCHEDULE=( "${WSPR_SCHEDULE_only_rx888[@]}" )
         * Serial Number: Serial Number of your instrument
         * Status: Identifies if the station is operational or inactive
         * Instrument Type: Select the type of radio from the drop-down menu; we are using a **rx888**
-    7) Then, hit **Add Instrument** and take note of the instrument ID, which will look like 111
- * Now, you can edit the last parts of the configuration file. Change the GRAPE_PSWS_ID="\<Your Station ID>_<Your Instrument ID>" line to the ID number you just took note of; it should look something like **GRAPE_PSWS_ID="S000111_111"**. Then, change the GRAPE_PSWS_TOKEN="\<TokenFromPSWSsite>" to your token; should look something like **GRAPE_PSWS_TOKEN="t1q8kx36f18kz8c6g5k9"**
+    6) Then, hit **Add Instrument** and take note of the instrument ID, which will look like 111
+ * After setting up your PSWS account: 
+  * Uncomment line 19 and replace "\<PSWS_STATION_ID>" with your station's ID
+  * Uncomment line 20 and replace "\<PSWS_DEVICE_ID>" with you instrument ID
+* Lastly, Uncomment line 27, SIGNAL_LEVEL_UPLOAD_GRAPHS="YES"
+
+After modifications, you file should look something like:
+
+```
+#!/bin/bash
+
+### These first two bash variables *must* be changed from their default values.
+### To do so, uncomment the following two lines by removing the leading '#' and change the "<....>" fields
+WSPRNET_REPORTER_ID="XX7XXX" 
+REPORTER_GRID="AA11aa"
+
+
+WSPRNET_REPORTER_ID="${WSPRNET_REPORTER_ID-<NOT_DEFINED>}"           ### The ID of spots uploaded to wsprnet.org by this site
+REPORTER_GRID="${REPORTER_GRID-<NOT_DEFINED>}"
+ANTENNA_DESCRIPTION="<NOT_DEFINED>"   ### If defined, this is included in the reports to PSKReporter e.g '80m Dipole' and displayed on the KA9Q-web page
+
+KA9Q_WEB_TITLE="${WSPRNET_REPORTER_ID}_@${REPORTER_GRID}_${ANTENNA_DESCRIPTION}"
+
+# WD stations contirbuting to the HamSCI.org Personal Space Weather Project obtain these values from their dashboard at https://pswsnetwork.caps.ua.edu
+PSWS_STATION_ID="S000111" 
+PSWS_DEVICE_ID="111" 
+
+## The default is to upload extented spot and background noise level data to wsprdaemon.org.  These are small files, so they add little to the site's Internet bandwidth usage
+# SIGNAL_LEVEL_UPLOAD="no"
+
+## If "yes" the site uploads a 150 KByte .png file to wsprnet.org where it can be viewed at http://wsprdaemon.org/graphs/${WSPRNET_REPORTER_ID}/
+## Since better, configurable Grafana graphs are available from the wsprdeamon.org, to conserve your site's Internet usage I now discourage the use of this feature
+SIGNAL_LEVEL_UPLOAD_GRAPHS="yes"
+
+declare RECEIVER_LIST=(
+        "KA9Q_0                     wspr-pcm.local     ${WSPRNET_REPORTER_ID}        ${REPORTER_GRID}    <SDR_PASSWORD_IF_NEEDED>"
+        "KA9Q_0_WWV                   wwv-iq.local     ${WSPRNET_REPORTER_ID}        ${REPORTER_GRID}    <SDR_PASSWORD_IF_NEEDED>"
+)
+
+### Here are two examples of WSPR_SCHEDULEs.  Much more complex SDR configurations and schedules are desribed in wd_template_full.conf
+declare WSPR_SCHEDULE_only_rx888=(
+    "00:00             KA9Q_0,2200,W2:F2:F5:F15:F30  KA9Q_0,630,W2:F2:F5  KA9Q_0,160,W2:F2:F5   KA9Q_0,80,W2:F2:F5  KA9Q_0,80eu,W2:F2:F5  KA9Q_0,60,W2:F2:F5  KA9Q_0,60eu,W2:F2:F5  KA9Q_0,40,W2:F2:F5
+                       KA9Q_0,30,W2:F2:F5            KA9Q_0,22,W2         KA9Q_0,20,W2:F2:F5    KA9Q_0,17,W2:F2:F5  KA9Q_0,15,W2:F2:F5    KA9Q_0,12,W2:F2:F5  KA9Q_0,10,W2:F2:F5    KA9Q_0,6,W2:F2:F5
+
+                       KA9Q_0_WWV,WWVB,I1            KA9Q_0_WWV,WWV_2_5,I1  KA9Q_0_WWV,WWV_5,I1  KA9Q_0_WWV,WWV_10,I1   KA9Q_0_WWV,WWV_15,I1  KA9Q_0_WWV,WWV_20,I1  KA9Q_0_WWV,WWV_25,I1
+                       KA9Q_0_WWV,CHU_3,I1           KA9Q_0_WWV,CHU_7,I1    KA9Q_0_WWV,CHU_14,I1"
+)
+
+### Configure the Kiwi in 8 channel mode and this WSPR_SCHEDULE configuration will use the 6 audio-only Kiwi channels to record spots on the most trafficed WSPR bands
+###    while leaving the 2 Kiwi waterfall channels free for listeners
+
+### Default to use the WSPR_SCHEDULE_only_rx888 schedule
+declare WSPR_SCHEDULE=( "${WSPR_SCHEDULE_only_rx888[@]}" )
+```
    
-4) Once you have finished editing the configuration file , press **esc**, then **:** and then type `wq!` to save
-5) Then, run `./wsprdaemon.sh -V` again
+3) Once you have finished editing the configuration file , press **esc**, then **:** and then type `wq!` to save
+4) Then, run `./wsprdaemon.sh -V` again
 
 
 This will install a lot of packages, and will take a while, potentially a few hours. Once it's finished, it should say something like "ka9q-radio added your user to the radio group, log out and log back in to save changes"
