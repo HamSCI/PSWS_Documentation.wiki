@@ -1,8 +1,8 @@
-## What is the Personal Space Weather Station project?
+## What is the Personal Space Weather Station project?kk
 
-The Personal Space Weather Station (PSWS) project aims to create a geographically distributed, multi-instrument system capable of making ground-based measurements of the space environment. The observations from this project will be useful to the owner of each system, but, more importantly, they will be aggregated into a central database for space science and space weather research purposes. The systems are designed to be relatively low cost, easily constructed and deployed by science professionals, educational institutions and citizen scientists. 
+The Ham radio Science Citizen Investigation (HamSCI) Personal Space Weather Station (PSWS) project aims to create a geographically distributed, multi-instrument system capable of making ground-based measurements of the space environment. The PSWS is designed to be affordable and customizable, with heterogeneous instruments each capable of sensing a different aspect of the geospace environment; it is also meant to be interesting for volunteer citizen scientists, especially members of the amateur (ham) radio community, while also generating observations that will be utilized by space science researchers. 
 
-The PSWS project is motivated by questions from both from the science and amateur radio communities:
+The PSWS project is a joint endeavor between professional researchers and volunteer citizen scientists and is motivated by questions from both communities:
 
 **Science Questions**
 * How does the ionosphere respond to inputs from space and from the neutral atmosphere?
@@ -19,7 +19,5 @@ The PSWS project is motivated by questions from both from the science and amateu
 This project is led by the [The University of Scranton](http://scranton.edu/), in collaboration with the [Tucson Amateur Packet Radio, Inc.](https://tapr.org/) (TAPR), [Case Western Reserve University](https://case.edu/),  the [University of Alabama](http://ua.edu/), the [New Jersey Institute of Technology Center for Solar Terrestrial Research (NJIT-CSTR)](http://centers.njit.edu/cstr/cstr-home/), and the [Massachusetts Institute of Technology Haystack Observatory](https://www.haystack.mit.edu/), as a part of [Ham Radio Science Citizen Investigation](hamsci.org).
 
 ## How do I get involved?
-
-## What are the necessary components for a PSWS?
 
 ## Who can I contact for more information/assistance? 
