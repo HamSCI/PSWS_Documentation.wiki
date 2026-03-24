@@ -1,11 +1,11 @@
 # What is the HF wsprdaemon Reciever?
-The PSWS HF wsprdaemon receiver is a direct-sampling, GPS-disciplined Software Defined Radio (SDR) system able to simultaneously receive and process the full MF and HF bands ( from 0.3 to 30 MHz). The instrument uses a commercially available RX-888 MkII 16-bit SDR receiver, with additional filters and a GPSDO interface (described in detail below) custom-designed built, supplied and supported by Turn Island Systems, via project participant Paul Elliott 9WB6CXC); it also requires a computer to run KA9Q-Radio and WSPR-Daemon software, such a Beelink, and an external GPSDO.The receiver makes two primary types of observations: HF Doppler measurements and WSPR/FST4W decodes. 
+
+The HF wsprdaemon Receiver is a direct-sampling, GPS-disciplined Software Defined Radio (SDR) system able to simultaneously receive and process the full MF and HF bands (from 0.3 to 30 MHz). The instrument uses a commercially available RX-888 MkII 16-bit SDR receiver, with additional filters and a GPSDO interface (described in detail below) custom-designed built, supplied and supported by Turn Island Systems, via project participant Paul Elliott 9WB6CXC). 
+To complete the instrument, it requires a computer to run KA9Q-Radio and WSPR-Daemon software, such a Beelink, an external GPSDO, and an antenna. The receiver makes two primary types of observations: HF Doppler measurements (measurements of the Doppler shifts of the transmissions of HF government time standard stations, such as WWV and CHU) and WSPR/FST4W decodes (signal and noise estimates for each WSPR spot, and Doppler shift measurements, when precision frequency references are available) 
 
 
 
-
-
-# Installing wsprdaemon: 
+# Installing the wsprdaemon Software: 
 
 ## BIOS Settings
 1) Begin by plugging in the Beelink computer, and connecting it with an HDMI or Display Port to your monitor. 
