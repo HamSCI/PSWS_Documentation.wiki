@@ -5,6 +5,10 @@ To complete the instrument, it requires a computer to run KA9Q-Radio and WSPR-Da
 
 The receiver makes two primary types of observations: HF Doppler measurements (measurements of the Doppler shifts of the transmissions of HF government time standard stations, such as WWV and CHU) and WSPR/FST4W decodes (signal and noise estimates for each WSPR spot, and Doppler shift measurements, when precision frequency references are available).
 
+# Modifications to the RX-888 receiver: 
+
+Before connecting the RX-888 receiver to anything, there are some modifications to it that should be made; for our needs, we need a sampling clock with an accuracy of 10 mHz, which is higher what the RX-888 internal oscillator provides, so we need to connect the RX-888's circuit board to an external clock. Also, the RX-888 has poor thermal control, and can get very hot, which can be addressed by adding a large thermal pad to the bottom of the board. [The RX888 Clock Kit and Thermal Pad ](https://tapr.org/product/rx888-clock-kit-and-thermal-pad/) contains the supplies to make these modifications, and the manual for it is available online [RX888 Clock Kit Manual](https://turnislandsystems.com/wp-content/uploads/2024/05/RX888-Kit-2.pdf).
+
 
 
 # Installing the wsprdaemon Software: 
@@ -284,9 +288,7 @@ sudo reboot now
 Once everything finishes up, you should get a prompt saying that the RX-888 MkII is not attached to a USB port.
 
 ### Setting up the GPS Disciplined Oscillator
-Before connecting the RX-888 receiver to anything, there are some modifications to it that should be made; for our needs, we need a sampling clock with an accuracy of 10 mHz, which is higher what the RX-888 internal oscillator provides, so we need to connect the RX-888's circuit board to an external clock. Also, the RX-888 has poor thermal control, and can get very hot, which can be addressed by adding a large thermal pad to the bottom of the board. [The RX888 Clock Kit and Thermal Pad ](https://tapr.org/product/rx888-clock-kit-and-thermal-pad/) contains the supplies to make these modifications, and the manual for it is available online [RX888 Clock Kit Manual](https://turnislandsystems.com/wp-content/uploads/2024/05/RX888-Kit-2.pdf).
-
-Then, before you can connect your RX-888 and your GPS Disciplined Oscillator to you PC, you need to set up the GPS's clock speed.
+Before you can connect your RX-888 and your GPS Disciplined Oscillator to you PC, you need to set up the GPS's clock speed.
 1) Head to the [Leobodnar website ](https://www.leobodnar.com/shop/index.php?main_page=index&cPath=107) on your personal computer, and select what model of GPS Disciplined Oscillator you have
 2) Scroll down instrument page until you find the download link for your GPS's configuration software. Download whatever software runs with your operating system
 3) Open the configuration software and then connect your GPS to your personal computer. Once they are connected, your GPS's LED will light up, and the configuration software will respond
