@@ -160,7 +160,7 @@ ANTENNA_DESCRIPTION="<NOT_DEFINED>"   ### If defined, this is included in the re
 
 KA9Q_WEB_TITLE="${WSPRNET_REPORTER_ID}_@${REPORTER_GRID}_${ANTENNA_DESCRIPTION}"
 
-# WD stations contributing to the HamSCI.org Personal Space Weather Project obtain these values from their dashboard at https://pswsnetwork.caps.ua.edu
+# WD stations contributing to the HamSCI.org Personal Space Weather Project obtain these values from their dashboard at https://pswsnetwork.eng.ua.edu
 # PSWS_STATION_ID="<PSWS_STATION_ID>" 
 # PSWS_DEVICE_ID="<PSWS_DEVICE_ID>"
 
@@ -196,8 +196,8 @@ declare WSPR_SCHEDULE=( "${WSPR_SCHEDULE_only_rx888[@]}" )
  * Uncomment **Line 6**, and replace \"<YOUR_GRID>" with your geographic grid square, which you can find by going to [this website](https://levinecentral.com/ham/) and entering in your call sign or zip code to get your grid square. It will look like AA11aa
  * On **Line 14**, you can optionally modify ANTENNA_DESCRIPTION with information about your antenna; if you don't, keep it set to "\<NOT_DEFINED>"
  * For your next edits, you first need to set up a PSWS account:
-    1) First by making a account at [Personal Space Weather Station Central Control System](https://pswsnetwork.caps.ua.edu/signup/) website. 
-    2) Once your account is registered, head to the [Station Tab](https://pswsnetwork.caps.ua.edu/stations/stations/) and click the **Add New Station** button.
+    1) First by making a account at [Personal Space Weather Station Central Control System](https://pswsnetwork.eng.ua.edu/signup/) website. 
+    2) Once your account is registered, head to the [Station Tab](https://pswsnetwork.eng.ua.edu/stations/stations/) and click the **Add New Station** button.
     3) Complete the form; only the station nickname and grid square are required
         * Station Nickname: If you have a FCC call sign, your nickname should contain it, and if you're part of a larger organization, add that as well. 
         * Grid Square: Same one from the configuration file
@@ -325,4 +325,4 @@ This time, it should print out the version number on the console.
 8) Then, to confirm that the server is running, run `wds` into the console. Then, you should get a display like this:
 <img width="405" height="633" alt="image_17" src="https://github.com/user-attachments/assets/b338168c-2bf6-4fc3-b3df-4237451ac2f0" />
 
-Your server should also now show up as active on the [PSWS Website](https://pswsnetwork.caps.ua.edu/home)
+Your server should also now show up as active on the [PSWS Website](https://pswsnetwork.eng.ua.edu/home)
