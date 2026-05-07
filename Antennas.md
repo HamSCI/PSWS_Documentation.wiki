@@ -2,6 +2,8 @@
 
 The standard antenna at the time of writing is the DX Engineering [RSEAV-1](https://www.dxengineering.com/parts/dxe-rseav-1).
 
+For a roof installation: https://www.dxengineering.com/parts/dxe-rf-pro-1b
+
 ```mermaid
 flowchart TD
     A[fa:fa-tower-cell GPS Antenna] -->|SMA| Bodnar(Bodnar GPSDO)
