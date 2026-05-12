@@ -303,7 +303,7 @@ _Schematic of the receiver set up: the Beelink PC, RX-888 Receiver, and the GPS 
 1) After connecting the GPS oscillator and the RX-888, run `./wsprdaemon.sh -V` again:
 2) Now, you should not get any more errors but you should get a prompt asking ``Enter file in which to save the key (/home/wsprdaemon/.ssh/id_ed25519):``.
 When you get here, press **Enter** 3 or 4 times, including when it asks for a passphrase.
-3) Currently, the PSWS website is still under construction and is having issues setting up new server/station accounts, so for now, to you will get a message that tells you to get your station manually added to the PSWS server: to do so, email **wdengelke@retiree.ua.edu** with the SSH public key that the program has just generated and let him know your station details.
+3) Then, you should receive an SSH public key. Take note of it, and then return to the [PSWS website's Stations Page][(https://pswsnetwork.eng.ua.edu/](https://pswsnetwork.eng.ua.edu/stations/stations/). Navigate to **View My Stations**, click on your station, then **Edit Station Details**. Scroll down to find a textbox asking for an **SSH Public Key**, and in that box, enter the SSH key you took note of before. This will add your station to the PSWS Server.
 4) Then, run the following code:
 ```
 sudo systemctl enable radiod@rx888-wsprdaemon
