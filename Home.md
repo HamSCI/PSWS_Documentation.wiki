@@ -1,4 +1,4 @@
-## What is the Personal Space Weather Station project?kk
+## What is the Personal Space Weather Station project?
 
 The Ham radio Science Citizen Investigation (HamSCI) Personal Space Weather Station (PSWS) project aims to create a geographically distributed, multi-instrument system capable of making ground-based measurements of the space environment. The PSWS is designed to be affordable and customizable, with heterogeneous instruments each capable of sensing a different aspect of the geospace environment; it is also meant to be interesting for volunteer citizen scientists, especially members of the amateur (ham) radio community, while also generating observations that will be utilized by space science researchers. 
 
