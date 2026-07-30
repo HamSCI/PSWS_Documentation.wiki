@@ -297,7 +297,7 @@ Before you can connect your RX-888 and your GPS Disciplined Oscillator to you PC
 5) Then, unplug the GPS Disciplined Oscillator from your personal computer, then attach it via it's OUTPUT 1 SMA connector to the RX-888. Then, connect both the GPS clock and the RX-888 to the Beelink PC via the Beelink's USB ports. It should like something like this:
 <img width="587" height="452" alt="receiever_set_up" src="https://github.com/user-attachments/assets/dd2b84b2-76e6-4eae-8298-34fe18f3b457" />
 
-_Schematic of the temporary receiver set up: the Beelink PC, RX-888 Receiver, and the GPS Disciplined Oscillator are all labeled, and the connections between them are color-coded with small dots on the wire: yellow for the Oscillator-Receiver cord, red for the Oscillator-PC cord, and green for the Receiver-PC cord_
+_Schematic of a simple receiver set up: the Beelink PC, RX-888 Receiver, and the GPS Disciplined Oscillator are all labeled, and the connections between them are color-coded with small dots on the wire: yellow for the Oscillator-Receiver cord, red for the Oscillator-PC cord, and green for the Receiver-PC cord_
 
 ### Setting up WSPRDaemon to run on the PSWS Computer
 1) After connecting the GPS oscillator and the RX-888, run `./wsprdaemon.sh -V` again:
@@ -332,7 +332,8 @@ Your server should also now show up as active on the [PSWS Website](https://psws
 At this point, we have three components to the HF Receiver configured: the RX-888, the GPSDO, and the Beelink. There are two additional components HamSCI recommends for the receiver: the [SDR Front-End Filter](https://turnislandsystems.com/product/f3060-filter-shelf-30-60-mhz-lpf/) and the [TIS-TS1 TimeSync](https://turnislandsystems.com/product/tis-ts1-timesync/), which injects a precision time signal into a receiver’s RF input. For our purposes, neither of these components need special configuration-- they simply need to be added to our system, mirroring the following schematic. The RX-888 comes with the cord needed to connect it to the Beelink. The connections between the TimeSync and the GPSDO with the Beelink will be made with USB A to USB C Cables-- the rest are made with SMA to SMA cables. The GPSDO comes with the required GPS Antenna. 
 
 <img width="600" height="600" alt="IMG_0216" src="https://github.com/user-attachments/assets/58f559b7-96f4-4d3d-bdbc-49dfa24798e4" />
-_Schematic of the finalized Receiver Set up_
+
+_Schematic of the finalized Receiver set up_
 
 
 Once all wiring is complete, you are ready to connect your antenna. 
