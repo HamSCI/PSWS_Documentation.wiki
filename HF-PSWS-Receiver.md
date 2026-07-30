@@ -327,6 +327,14 @@ This time, it should print out the version number on the console.
 
 Your server should also now show up as active on the [PSWS Website](https://pswsnetwork.eng.ua.edu/home)
 
+# Additional Components to the 
+
+At this point, we have three components to the HF Receiver configured: the RX-888, the GPSDO, and the Beelink. There are two additional components HamSCI recommends for the receiver: the [SDR Front-End Filter](https://turnislandsystems.com/product/f3060-filter-shelf-30-60-mhz-lpf/) and the [TIS-TS1 TimeSync](https://turnislandsystems.com/product/tis-ts1-timesync/), which injects a precision time signal into a receiver’s RF input. For our purposes, neither of these components need special configuration-- they simply need to be added to our system, mirroring the following schematic. Note that the connections between the TimeSync and the GPSDO with the Beelink will be made with USB A to USB C Cables-- the rest of the connections are made with SMA to SMA cables; the GPSDO comes with the required GPS Antenna. 
+<img width="1270" height="1322" alt="IMG_0216" src="https://github.com/user-attachments/assets/58f559b7-96f4-4d3d-bdbc-49dfa24798e4" />
+
+
+Once all wiring is complete, you are ready to connect your antenna. 
+
 # Connecting to the Antenna
 
 For the HF receiver, the current standard antenna is the DX Engineering [RSEAV-1](https://www.dxengineering.com/parts/dxe-rseav-1). 
